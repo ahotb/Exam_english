@@ -1,535 +1,534 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="dark">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>اختبار Technical English 2 التفاعلي (50 سؤالاً)</title>
+  <title>اختبار Technical English 2 التفاعلي (100 سؤال)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Cairo', 'Inter', 'sans-serif'],
-            en: ['Inter', 'sans-serif'],
-          },
-          colors: {
-            surface: '#0b1120',
-            card: '#111827',
-            cardHover: '#1a2438',
-            accent: '#38bdf8',
-            accent2: '#818cf8',
-          },
-        },
-      },
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     body {
-      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.08), transparent 40%),
-                  radial-gradient(circle at bottom left, rgba(129, 140, 248, 0.08), transparent 40%),
-                  #0b1120;
-      min-height: 100vh;
+      font-family: 'Cairo', 'Inter', sans-serif;
+      background-color: #0b1120;
+      color: #f1f5f9;
     }
-    .ltr-block {
-      direction: ltr;
-      unicode-bidi: isolate;
-    }
-    .fade-in {
-      animation: fadeIn 0.22s ease-out;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    /* Custom subtle scrollbar */
+    .font-en { font-family: 'Inter', 'Cairo', sans-serif; }
+    .ltr-block { direction: ltr; text-align: left; }
+    .bg-card { background-color: #111827; }
+    .option-btn { transition: all 0.15s ease; }
+    .option-btn:hover:not(:disabled) { transform: translateY(-1px); }
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #0f172a; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
   </style>
 </head>
-<body class="text-slate-100 font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200">
-  <!-- Top Header -->
-  <header class="sticky top-0 z-30 backdrop-blur-md bg-slate-950/80 border-b border-slate-800/80">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center font-en font-bold text-white shadow-lg shadow-sky-500/20">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center font-en font-extrabold text-white shadow-lg">
           TE2
         </div>
         <div>
           <h1 class="text-base sm:text-lg font-bold text-white leading-tight">اختبار Technical English 2 التفاعلي</h1>
-          <p class="text-xs text-slate-400">الوحدات: 1، 2، 4، 5، 6، 7 · 50 سؤالاً (MCQ &amp; True/False)</p>
+          <p class="text-xs text-slate-400">الوحدات: 1، 2، 4، 5، 6، 7 · 100 سؤال (MCQ &amp; True/False)</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-3">
-        <div class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-1.5 text-xs sm:text-sm flex items-center gap-2">
-          <span class="text-slate-400">النتيجة:</span>
-          <span id="headerScore" class="font-en font-bold text-emerald-400">0 / 0</span>
-        </div>
-        <button
-          id="openVocabBtn"
-          type="button"
-          class="bg-slate-900 hover:bg-slate-800 border border-sky-500/30 text-sky-300 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5"
-        >
-          <span>بنك الفوكاب (100)</span>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="openVocabBtn" type="button" class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 text-xs sm:text-sm font-bold transition">
+          بنك الفوكاب الكامل
         </button>
-        <button
-          id="resetBtn"
-          type="button"
-          class="bg-slate-900 hover:bg-rose-950/60 border border-slate-800 hover:border-rose-500/40 text-slate-300 hover:text-rose-200 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold transition"
-        >
-          إعادة
+        <button id="resetProgressBtn" type="button" class="px-3 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs sm:text-sm font-bold transition">
+          تصفير التقدم
         </button>
       </div>
     </div>
 
-    <!-- Progress Bar -->
-    <div class="w-full h-1.5 bg-slate-900">
-      <div id="progressBar" class="h-full bg-gradient-to-l from-sky-400 to-indigo-500 transition-all duration-300" style="width: 0%"></div>
+    <!-- Main Mode Tabs -->
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 pb-3">
+      <div class="grid grid-cols-2 gap-2 bg-slate-900 p-1 rounded-2xl border border-slate-800">
+        <button id="tabGrammarBtn" type="button" class="py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-sky-500 text-slate-950 shadow">
+          ١. شرح القواعد (ابدأ هنا)
+        </button>
+        <button id="tabQuizBtn" type="button" class="py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition text-slate-300 hover:bg-slate-800">
+          ٢. التمارين التفاعلية (100 سؤال)
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- Main Container -->
-  <main class="max-w-5xl mx-auto px-4 py-6 space-y-5">
-    <!-- Mode Switcher Tabs: Rules First, then Practice -->
-    <div class="grid grid-cols-2 gap-2 bg-slate-950/90 border border-slate-800 p-1.5 rounded-2xl shadow-lg">
-      <button id="tabGrammarBtn" type="button" class="mode-tab py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-sky-500 text-slate-950 shadow-lg shadow-sky-500/20">
-        <span>١. شرح القواعد (ابدأ هنا)</span>
-      </button>
-      <button id="tabQuizBtn" type="button" class="mode-tab py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 text-slate-300 hover:bg-slate-800/70">
-        <span>٢. التمارين التفاعلية (100 سؤال)</span>
-      </button>
-    </div>
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 space-y-5">
 
-    <!-- Grammar Study Section (Shown first) -->
-    <section id="grammarSection" class="fade-in space-y-4">
-      <div class="bg-card/90 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <!-- GRAMMAR / STUDY VIEW -->
+    <section id="grammarView" class="space-y-4">
+      <div class="bg-card border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-base sm:text-lg font-extrabold text-white">ملخص القواعد السريع قبل الحل</h2>
-          <p class="text-xs text-slate-400 mt-0.5">اختر الوحدة لقراءة القاعدة ومثالها، ثم اضغط "تدرّب على الوحدة" للانتقال مباشرة لأسئلتها.</p>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">ملخص القواعد السريع حسب الوحدات</h2>
+          <p class="text-xs sm:text-sm text-slate-400">اقرأ القاعدة والمثال، ثم اضغط على زر التدريب أسفل كل وحدة لتثبيتها فوراً.</p>
         </div>
-        <button id="startAllQuizBtn" type="button" class="shrink-0 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-extrabold transition">
-          ابدأ جميع التمارين (100) ←
-        </button>
+        <div class="text-xs font-bold px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sky-300" id="globalProgressBadge">
+          التقدم الكلي: 0 / 100
+        </div>
       </div>
 
       <!-- Grammar Unit Filter Pills -->
       <div id="grammarUnitTabs" class="flex flex-wrap items-center gap-1.5"></div>
 
+      <!-- Exam Traps Quick Card -->
+      <div class="bg-amber-950/25 border border-amber-500/35 rounded-2xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-extrabold text-amber-300">أكثر الفخاخ تكراراً في الاختبار (Exam Traps)</h3>
+          <span class="text-[11px] font-bold text-amber-200/80">راجعها قبل الاختبار بـ 2 دقيقة</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+            <div class="font-en ltr-block text-emerald-300 font-semibold">Turn it off ✓ &nbsp;|&nbsp; <span class="text-rose-300 line-through">Turn off it</span></div>
+            <div class="text-slate-400 mt-0.5">الضمير يوضع في الوسط مع الأفعال المركبة.</div>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+            <div class="font-en ltr-block text-emerald-300 font-semibold">must not ≠ don't have to</div>
+            <div class="text-slate-400 mt-0.5">الأولى ممنوع بتاتاً، والثانية اختياري.</div>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+            <div class="font-en ltr-block text-emerald-300 font-semibold">used for + -ing &nbsp;|&nbsp; used to + V</div>
+            <div class="text-slate-400 mt-0.5">انتبه لحرف الجر for مقابل to.</div>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+            <div class="font-en ltr-block text-emerald-300 font-semibold">If + present (no will)</div>
+            <div class="text-slate-400 mt-0.5">ولا نضع to بعد must / should / might.</div>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+            <div class="font-en ltr-block text-emerald-300 font-semibold">dented ≠ crushed ≠ cracked</div>
+            <div class="text-slate-400 mt-0.5">منبعج ≠ مهشم بالثقل ≠ متشقق بخط.</div>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+            <div class="font-en ltr-block text-emerald-300 font-semibold">How about / Try + -ing</div>
+            <div class="text-slate-400 mt-0.5">أما Why don't we / Let's + مصدر.</div>
+          </div>
+        </div>
+      </div>
+
       <!-- Grammar Cards Grid -->
       <div id="grammarCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- Practice Wrapper (Hidden initially until user switches to Practice) -->
-    <div id="practiceWrapper" class="hidden space-y-5">
-    <!-- Filters Bar -->
-    <section class="bg-card/90 border border-slate-800/90 rounded-2xl p-4 shadow-xl space-y-3">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <!-- Part & Unit Filter -->
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span class="text-xs text-slate-400 ml-1 font-semibold">الجزء:</span>
-          <button data-part="ALL" class="part-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-indigo-500/20 border-indigo-400 text-indigo-200">الكل (100)</button>
-          <button data-part="1" class="part-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700">Part 1 (1–50)</button>
-          <button data-part="2" class="part-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700">Part 2 (51–100)</button>
-
-          <span class="text-xs text-slate-400 mx-1 font-semibold">الوحدة:</span>
-          <button data-unit="ALL" class="unit-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-sky-500/20 border-sky-400 text-sky-200">الكل</button>
-          <button data-unit="1" class="unit-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700">U1</button>
-          <button data-unit="2" class="unit-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700">U2</button>
-          <button data-unit="4" class="unit-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700">U4</button>
-          <button data-unit="5" class="unit-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700">U5</button>
-          <button data-unit="6" class="unit-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700">U6</button>
-          <button data-unit="7" class="unit-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700">U7</button>
+    <!-- QUIZ VIEW -->
+    <section id="quizView" class="hidden space-y-4">
+      <!-- Stats & Filters -->
+      <div class="bg-card border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+            <div class="text-[11px] text-slate-400">المعروضة</div>
+            <div id="statTotal" class="font-en text-lg font-extrabold text-white">100</div>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+            <div class="text-[11px] text-slate-400">المحلولة</div>
+            <div id="statAnswered" class="font-en text-lg font-extrabold text-sky-400">0</div>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+            <div class="text-[11px] text-slate-400">صحيحة</div>
+            <div id="statCorrect" class="font-en text-lg font-extrabold text-emerald-400">0</div>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5">
+            <div class="text-[11px] text-slate-400">أخطاء</div>
+            <div id="statWrong" class="font-en text-lg font-extrabold text-rose-400">0</div>
+          </div>
         </div>
 
-        <!-- Skill, Type & Mistakes Filter -->
-        <div class="flex flex-wrap items-center gap-2">
-          <select id="skillFilter" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-200 focus:outline-none focus:border-sky-400">
-            <option value="ALL">المهارة: الكل</option>
-            <option value="Vocabulary">Vocabulary (مفردات)</option>
-            <option value="Grammar">Grammar (قواعد)</option>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <select id="partFilter" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-sky-500">
+            <option value="ALL">كل الأجزاء (1–100)</option>
+            <option value="1">الجزء الأول (1–50)</option>
+            <option value="2">الجزء الثاني (51–100)</option>
           </select>
-          <select id="typeFilter" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-200 focus:outline-none focus:border-sky-400">
-            <option value="ALL">النوع: الكل</option>
-            <option value="MCQ">اختيار من متعدد (A/B/C/D)</option>
-            <option value="TF">صح وخطأ (T/F)</option>
+
+          <select id="unitFilter" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-sky-500">
+            <option value="ALL">كل الوحدات</option>
+            <option value="1">Unit 1: Action</option>
+            <option value="2">Unit 2: Work</option>
+            <option value="4">Unit 4: Processes</option>
+            <option value="5">Unit 5: Descriptions</option>
+            <option value="6">Unit 6: Procedures</option>
+            <option value="7">Unit 7: Services</option>
           </select>
-          <button id="mistakesToggleBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-slate-900 border-slate-700 text-amber-300 hover:border-amber-400/50">
-            الأخطاء فقط
-          </button>
-        </div>
-      </div>
 
-      <!-- Question Jump Strip -->
-      <div class="pt-2 border-t border-slate-800/70">
-        <div id="questionStrip" class="flex items-center gap-1.5 overflow-x-auto pb-1"></div>
-      </div>
-    </section>
+          <select id="skillFilter" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-sky-500">
+            <option value="ALL">كل المهارات</option>
+            <option value="Grammar">Grammar</option>
+            <option value="Vocabulary">Vocabulary</option>
+          </select>
 
-    <!-- Quiz Card Container -->
-    <section id="quizSection" class="fade-in">
-      <div class="bg-card border border-slate-800 rounded-3xl p-5 sm:p-8 shadow-2xl space-y-6">
-        <!-- Badges & Counter -->
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2">
-            <span id="unitBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30 font-en">Unit 1</span>
-            <span id="typeBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-en">MCQ</span>
-            <span id="skillBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 font-en">Vocabulary</span>
-          </div>
-          <div id="questionCounter" class="text-xs sm:text-sm font-semibold text-slate-400 font-en">Question 1 / 50</div>
-        </div>
+          <select id="typeFilter" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-sky-500">
+            <option value="ALL">MCQ + T/F</option>
+            <option value="MCQ">MCQ فقط</option>
+            <option value="TF">True / False فقط</option>
+          </select>
 
-        <!-- Question Text (LTR) -->
-        <div class="ltr-block bg-slate-950/70 border border-slate-800/90 rounded-2xl p-5 sm:p-6">
-          <p id="questionText" class="font-en text-lg sm:text-xl font-semibold text-white leading-relaxed"></p>
-        </div>
-
-        <!-- Options Container (LTR) -->
-        <div id="optionsContainer" class="ltr-block grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-
-        <!-- Immediate Feedback Box -->
-        <div id="feedbackBox" class="hidden rounded-2xl border p-4 sm:p-5 space-y-3 transition-all">
-          <div class="flex items-center justify-between gap-2">
-            <div id="feedbackStatus" class="font-bold text-sm sm:text-base"></div>
-            <span id="feedbackCorrectKey" class="font-en text-xs px-2.5 py-1 rounded-lg bg-slate-900/80 border border-slate-700 text-slate-200"></span>
-          </div>
-          <p id="feedbackExplanation" class="text-sm text-slate-200 leading-relaxed"></p>
-          <div id="vocabExampleBox" class="hidden bg-slate-950/70 border border-sky-500/25 rounded-xl p-3.5 space-y-1">
-            <div class="text-xs font-bold text-sky-300">مثال تطبيقي على المفردة:</div>
-            <div id="vocabExampleEn" class="ltr-block font-en text-sm text-white font-medium"></div>
-            <div id="vocabExampleAr" class="text-xs text-slate-300"></div>
-          </div>
-        </div>
-
-        <!-- Navigation Controls -->
-        <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-2">
-            <button id="prevBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-sm font-bold text-slate-200 transition disabled:opacity-40">
-              ← السابق
-            </button>
-            <button id="nextBtn" type="button" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-extrabold transition shadow-lg shadow-sky-500/20">
-              التالي →
-            </button>
-          </div>
-
-          <button id="finishBtn" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 text-sm font-bold transition">
-            عرض النتيجة النهائية
-          </button>
-        </div>
-
-        <!-- Keyboard Shortcut Hint -->
-        <div class="text-[11px] sm:text-xs text-slate-400 flex flex-wrap items-center justify-between gap-2 pt-1">
-          <span>اختصارات الكيبورد: <strong class="text-slate-200 font-en">A/B/C/D</strong> أو <strong class="text-slate-200 font-en">1–4</strong> للاختيار · <strong class="text-slate-200 font-en">T/F</strong> للصح والخطأ</span>
-          <span class="font-en">← / → Navigation</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- End Screen (Hidden initially) -->
-    <section id="summarySection" class="hidden fade-in space-y-5">
-      <div class="bg-card border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
-          <div>
-            <h2 class="text-2xl font-extrabold text-white">ملخص الأداء والنتيجة النهائية</h2>
-            <p class="text-sm text-slate-400 mt-1">تحليل تفصيلي حسب الوحدات والمهارات (Vocabulary &amp; Grammar)</p>
-          </div>
-          <div class="text-center bg-slate-950 border border-slate-800 rounded-2xl px-6 py-3">
-            <div id="finalScoreText" class="font-en text-3xl font-extrabold text-emerald-400">0 / 50</div>
-            <div id="finalPercentText" class="text-xs text-slate-400 mt-0.5">0%</div>
-          </div>
-        </div>
-
-        <!-- Breakdown Grids -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-3">
-            <h3 class="text-sm font-bold text-sky-300">النتيجة حسب الوحدة (Units)</h3>
-            <div id="unitBreakdown" class="space-y-2 text-sm"></div>
-          </div>
-          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-3">
-            <h3 class="text-sm font-bold text-indigo-300">النتيجة حسب المهارة (Skills)</h3>
-            <div id="skillBreakdown" class="space-y-2 text-sm"></div>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3 pt-2">
-          <button id="reviewMistakesBtn" type="button" class="px-5 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 font-bold text-sm transition">
+          <button id="mistakesToggleBtn" type="button" class="col-span-2 sm:col-span-1 px-3 py-2 rounded-xl border border-slate-700 bg-slate-900 text-xs sm:text-sm font-bold text-slate-200 hover:border-rose-400 transition">
             مراجعة الأخطاء فقط
           </button>
-          <button id="backToQuizBtn" type="button" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm transition">
-            العودة للأسئلة
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="questionCard" class="bg-card border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-2xl space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="qNumberBadge" class="font-en text-xs font-extrabold px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-400/30">Q1</span>
+            <span id="qUnitBadge" class="font-en text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-200">Unit 1</span>
+            <span id="qSkillBadge" class="font-en text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-300">Grammar</span>
+            <span id="qTypeBadge" class="font-en text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300">MCQ</span>
+          </div>
+          <span id="qPositionText" class="text-xs text-slate-400 font-en">1 / 100</span>
+        </div>
+
+        <p id="qText" class="ltr-block font-en text-base sm:text-lg font-semibold text-white leading-relaxed"></p>
+
+        <div id="optionsContainer" class="grid grid-cols-1 gap-2.5"></div>
+
+        <!-- Explanation Box -->
+        <div id="explanationBox" class="hidden rounded-2xl p-4 border space-y-2">
+          <div id="explanationHeader" class="text-sm font-extrabold"></div>
+          <p id="explanationText" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+          <p id="explanationExample" class="hidden ltr-block font-en text-xs text-sky-200 bg-slate-950/60 border border-slate-700 rounded-xl px-3 py-2"></p>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
+          <button id="prevBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs sm:text-sm font-bold disabled:opacity-40 transition">
+            → السابق
           </button>
-          <button id="restartSummaryBtn" type="button" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm transition">
-            بدء اختبار جديد
+          <div class="hidden sm:flex items-center gap-1.5 text-[11px] text-slate-400 font-en">
+            <span>Keys:</span>
+            <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700">← →</kbd>
+            <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700">A-D</kbd>
+            <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700">1-4</kbd>
+            <kbd class="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700">T/F</kbd>
+          </div>
+          <button id="nextBtn" type="button" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs sm:text-sm font-extrabold disabled:opacity-40 transition">
+            التالي ←
           </button>
         </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden bg-card border border-slate-800 rounded-2xl p-8 text-center space-y-3">
+        <p class="text-base font-bold text-slate-200">لا توجد أسئلة مطابقة للفلاتر الحالية.</p>
+        <button id="clearFiltersBtn" type="button" class="px-4 py-2 rounded-xl bg-sky-500 text-slate-950 text-sm font-bold">
+          إظهار جميع الأسئلة
+        </button>
+      </div>
+
+      <!-- Quick Jump Grid -->
+      <div class="bg-card border border-slate-800 rounded-2xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs sm:text-sm font-bold text-slate-300">تنقل سريع بين الأسئلة</h3>
+          <div class="flex items-center gap-3 text-[11px] text-slate-400">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span>صح</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span>خطأ</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-700 inline-block"></span>لم يُحل</span>
+          </div>
+        </div>
+        <div id="questionJumpGrid" class="grid grid-cols-10 sm:grid-cols-15 md:grid-cols-20 gap-1.5"></div>
       </div>
     </section>
-    </div>
   </main>
 
-  <!-- Vocab Quick Reference Modal -->
-  <div id="vocabModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-card border border-slate-700 rounded-3xl max-w-3xl w-full max-h-[88vh] overflow-y-auto p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+  <!-- Vocabulary Modal -->
+  <div id="vocabModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-card border border-slate-700 rounded-2xl w-full max-w-4xl max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-4 sm:px-6 py-4 border-b border-slate-800 flex items-center justify-between gap-3">
         <div>
-          <h3 class="text-lg font-extrabold text-white">بنك الفوكاب الكامل (الوحدات 1، 2، 4، 5، 6، 7)</h3>
-          <p class="text-xs text-slate-400">بحث فوري + تبويبات حسب الوحدة مع أمثلة إنجليزية وترجمة عربية</p>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">بنك المفردات الكامل (Units 1, 2, 4, 5, 6, 7)</h2>
+          <p class="text-xs text-slate-400">المعنى بالعربية مع مثال إنجليزي تطبيقي لكل مفردة</p>
         </div>
-        <button id="closeVocabBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">إغلاق ✕</button>
+        <button id="closeVocabBtn" type="button" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-lg">✕</button>
       </div>
-      <div class="flex flex-col sm:flex-row gap-2.5">
-        <input id="vocabSearchInput" type="text" placeholder="ابحث عن كلمة إنجليزية أو معنى عربي..." class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-sky-400" />
+      <div class="px-4 sm:px-6 py-3 border-b border-slate-800 space-y-2.5 bg-slate-900/50">
+        <input id="vocabSearchInput" type="text" placeholder="ابحث بالكلمة الإنجليزية أو المعنى بالعربية..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-emerald-400" />
         <div id="vocabUnitTabs" class="flex flex-wrap gap-1.5"></div>
       </div>
-      <div id="vocabModalList" class="space-y-2.5"></div>
+      <div id="vocabList" class="p-4 sm:p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
     </div>
   </div>
 
-  <!-- Toast Message (replaces alert/confirm) -->
-  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 border border-sky-400/50 text-sky-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-xl"></div>
+  <!-- Confirmation Toast / Message Box (no alert/confirm) -->
+  <div id="confirmResetModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-card border border-slate-700 rounded-2xl p-5 max-w-sm w-full space-y-4 text-center shadow-2xl">
+      <h3 class="text-base font-extrabold text-white">تصفير جميع الإجابات؟</h3>
+      <p class="text-xs text-slate-400">سيتم حذف تقدمك المحفوظ للـ 100 سؤال والبدء من جديد.</p>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="cancelResetBtn" type="button" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">إلغاء</button>
+        <button id="confirmResetBtn" type="button" class="py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-bold">نعم، صفّر</button>
+      </div>
+    </div>
+  </div>
 
   <script>
-    const STORAGE_KEY = 'te2_interactive_quiz_100_v1';
+    const STORAGE_KEY = 'te2_100q_state_v2';
 
-    // Complete Vocabulary Bank across Units 1, 2, 4, 5, 6, 7
-    const VOCAB_BANK = [
-      // Unit 1
-      { unit: 1, term: 'shut off', meaningAr: 'يغلق / يقطع التدفق', en: 'The technician must shut off the fuel line before servicing the engine.', ar: 'يجب على الفني إغلاق خط الوقود قبل صيانة المحرك.' },
-      { unit: 1, term: 'turn on', meaningAr: 'يشغل', en: 'Turn on the cooling fan once the internal temperature exceeds 80°C.', ar: 'شغّل مروحة التبريد بمجرد تجاوز الحرارة الداخلية 80 درجة.' },
-      { unit: 1, term: 'switch off', meaningAr: 'يفصل التيار / يطفئ', en: 'Always switch off the main circuit breaker before touching live terminals.', ar: 'افصل القاطع الرئيسي دائماً قبل لمس الأطراف المكهربة.' },
-      { unit: 1, term: 'break down', meaningAr: 'يتعطل', en: 'If hydraulic pressure drops suddenly, the production line will break down.', ar: 'إذا انخفض الضغط الهيدروليكي فجأة فسيتعطل خط الإنتاج.' },
-      { unit: 1, term: 'speed up', meaningAr: 'يسرع', en: 'The automated conveyor speeds up when additional crates arrive.', ar: 'يزداد سرعة الناقل الآلي عند وصول صناديق إضافية.' },
-      { unit: 1, term: 'by means of', meaningAr: 'بواسطة / عن طريق', en: 'The platform is elevated by means of a heavy-duty hydraulic ram.', ar: 'تُرفع المنصة بواسطة أسطوانة هيدروليكية شاقة.' },
-      { unit: 1, term: 'thereby', meaningAr: 'وبذلك / ومن ثم', en: 'The primary gear rotates the secondary pinion, thereby driving the pump.', ar: 'يدير الترس الأساسي الترس الثانوي وبذلك يشغل المضخة.' },
-      { unit: 1, term: 'nozzle', meaningAr: 'فوهة خرطوم الوقود', en: 'Fuel comes out of the nozzle at the end of the fuel hose.', ar: 'يخرج الوقود من الفوهة في نهاية خرطوم الوقود.' },
-      { unit: 1, term: 'jack', meaningAr: 'رافعة السيارة', en: 'The mechanics use a jack to raise the car off the ground.', ar: 'يستخدم الميكانيكيون رافعة لرفع السيارة عن الأرض.' },
-      // Unit 2
-      { unit: 2, term: 'supervise', meaningAr: 'يشرف على', en: 'The senior site engineer supervises civil foundation operations.', ar: 'يشرف كبير مهندسي الموقع على أعمال الأساسات المدنية.' },
-      { unit: 2, term: 'report to', meaningAr: 'يتبع إدارياً لـ', en: 'All junior maintenance technicians report to the plant superintendent.', ar: 'يتبع فنيو الصيانة المبتدئون إدارياً لمدير المحطة.' },
-      { unit: 2, term: 'on duty', meaningAr: 'على رأس العمل', en: 'Engineer Ali is on duty tonight to monitor steam pressure.', ar: 'المهندس علي على رأس العمل الليلة لمراقبة ضغط البخار.' },
-      { unit: 2, term: 'on leave', meaningAr: 'في إجازة', en: 'Fatima is on leave this week, so Omar is covering her inspections.', ar: 'فاطمة في إجازة هذا الأسبوع لذا يغطي عمر فحوصاتها.' },
-      { unit: 2, term: 'shift', meaningAr: 'وردية عمل', en: 'The technician works a morning shift from 7 a.m. to 3 p.m.', ar: 'يعمل الفني وردية صباحية من 7 صباحاً إلى 3 عصراً.' },
-      { unit: 2, term: 'maintain', meaningAr: 'يصون / يحافظ على', en: 'The service team maintains the diesel generators regularly.', ar: 'يحافظ فريق الخدمة على مولدات الديزل بانتظام.' },
-      { unit: 2, term: 'roster', meaningAr: 'جدول المناوبات', en: 'Check the weekly duty roster to verify your upcoming flight schedule.', ar: 'راجع جدول المناوبات الأسبوعي للتحقق من جدول رحلتك.' },
-      // Unit 4
-      { unit: 4, term: 'conveyor belt', meaningAr: 'سير ناقل', en: 'Raw aggregate is moved to the crushing plant on a conveyor belt.', ar: 'تُنقل المواد الخام إلى الكسارة عبر سير ناقل.' },
-      { unit: 4, term: 'chute', meaningAr: 'مزراب / أنبوب مائل', en: 'Metal parts slide down the chute to the packing station.', ar: 'تنزلق القطع المعدنية عبر المزلق إلى محطة التغليف.' },
-      { unit: 4, term: 'scoop', meaningAr: 'مغرفة / مجرفة الحفر', en: 'The mechanical excavator uses a large scoop to dig trenches.', ar: 'تستخدم الحفارة الميكانيكية مغرفة كبيرة لحفر الخنادق.' },
-      { unit: 4, term: 'bolt', meaningAr: 'مسمار / يثبت بمسامير', en: 'The motor casing is bolted securely onto the steel chassis.', ar: 'يُثبت غلاف المحرك بإحكام على الهيكل الفولاذي.' },
-      { unit: 4, term: 'weld', meaningAr: 'يلحم معدنياً', en: 'Two heavy steel plates were welded together yesterday.', ar: 'تم لحام لوحين فولاذيين ثقيلين معاً بالأمس.' },
-      { unit: 4, term: 'in order to', meaningAr: 'لكي / من أجل + مصدر', en: 'Technicians install relief vents in order to prevent over-pressure.', ar: 'يركب الفنيون فتحات تفريغ لتجنب زيادة الضغط.' },
-      { unit: 4, term: 'so that', meaningAr: 'حتى / لكي + جملة', en: 'The parts are numbered so that the robot can find them.', ar: 'تُرقّم القطع حتى يتمكن الروبوت من العثور عليها.' },
-      // Unit 5
-      { unit: 5, term: 'wrench', meaningAr: 'مفتاح ربط', en: 'Use a wrench to loosen the tight nuts on the frame.', ar: 'استخدم مفتاح الربط لفك الصواميل المشدودة على الإطار.' },
-      { unit: 5, term: 'sphere', meaningAr: 'كرة / مجسم كروي', en: 'Liquid propane is stored inside a reinforced steel sphere.', ar: 'يُخزن البروبان السائل داخل كرة فولاذية مقواة.' },
-      { unit: 5, term: 'cone', meaningAr: 'مخروط', en: 'The exhaust nozzle is shaped like a hollow cone.', ar: 'فوهة العادم مصممة على شكل مخروط مجوف.' },
-      { unit: 5, term: 'cylinder', meaningAr: 'أسطوانة', en: 'Hydraulic fluid is pumped into the piston cylinder.', ar: 'يُضخ السائل الهيدروليكي داخل أسطوانة المكبس.' },
-      { unit: 5, term: 'sensor', meaningAr: 'مستشعر', en: 'A digital thermometer is a precise sensor for temperature.', ar: 'مقياس الحرارة الرقمي مستشعر دقيق لدرجة الحرارة.' },
-      { unit: 5, term: 'insulator', meaningAr: 'مادة عازلة', en: 'Ceramic is an insulator that prevents unwanted current flow.', ar: 'السيراميك عازل يمنع تدفق التيار غير المرغوب فيه.' },
-      { unit: 5, term: 'conductor', meaningAr: 'مادة موصلة', en: 'Copper is a reliable conductor of electricity.', ar: 'النحاس موصل موثوق للكهرباء.' },
-      { unit: 5, term: 'transmitter', meaningAr: 'مرسل إشارات', en: 'The antenna operates as a transmitter and a receiver.', ar: 'يعمل الهوائي كمرسل ومستقبل للإشارات.' },
-      // Unit 6
-      { unit: 6, term: 'aisle', meaningAr: 'ممر المستودع', en: 'Keep the warehouse aisle clear of pallets and boxes.', ar: 'أبقِ ممر المستودع خالياً من المنصات والصناديق.' },
-      { unit: 6, term: 'pallet', meaningAr: 'منصة خشبية للتحميل', en: 'Goods are stacked on a wooden pallet for forklift lifting.', ar: 'تُكدس البضائع على منصة خشبية لرفعها برافعة الشوكة.' },
-      { unit: 6, term: 'ramp', meaningAr: 'منحدر تحميل', en: 'Drive the pallet truck carefully up the loading ramp.', ar: 'قد عربة التحميل بحذر صعوداً على منحدر التحميل.' },
-      { unit: 6, term: 'strap', meaningAr: 'حزام ربط / يربط', en: 'Strap gas cylinders securely to the hand truck.', ar: 'اربط أسطوانات الغاز بإحكام على العربة اليدوية.' },
-      { unit: 6, term: 'fragile', meaningAr: 'قابل للكسر / هش', en: 'Handle laboratory glassware carefully because it is fragile.', ar: 'تعامل مع الأواني الزجاجية بحذر لأنها قابلة للكسر.' },
-      { unit: 6, term: 'perishable', meaningAr: 'سريع التلف', en: 'Perishable vaccines must be stored in refrigerated units.', ar: 'يجب تخزين اللقاحات سريعة التلف في وحدات مبردة.' },
-      { unit: 6, term: 'slip road', meaningAr: 'طريق دخول/خروج سريع', en: 'Take the upcoming slip road on your right to exit.', ar: 'اسلك ممر الخروج القادم على يمينك لمغادرة الطريق.' },
-      { unit: 6, term: 'roundabout', meaningAr: 'دوار مروري', en: 'Take the third exit from the roundabout.', ar: 'خذ المخرج الثالث من الدوار المروري.' },
-      { unit: 6, term: 'flyover', meaningAr: 'جسر علوي', en: 'A flyover carries one road over another.', ar: 'الجسر العلوي ينقل طريقاً فوق طريق آخر.' },
-      { unit: 6, term: 'underpass', meaningAr: 'نفق أرضي', en: 'An underpass passes under another road.', ar: 'النفق الأرضي يمر أسفل طريق آخر.' },
-      { unit: 6, term: 'gantry', meaningAr: 'هيكل إشارات علوي', en: 'Highway signs are mounted across the overhead gantry.', ar: 'تُثبت لافتات الطريق السريع على الهيكل العلوي.' },
-      { unit: 6, term: 'must not', meaningAr: 'ممنوع / محظور', en: 'Personnel must not enter without safety masks.', ar: 'يُمنع دخول العاملين دون أقنعة السلامة.' },
-      { unit: 6, term: "don't have to", meaningAr: 'غير إلزامي / اختياري', en: "You don't have to calibrate the sensor today.", ar: 'لست مضطراً لمعايرة المستشعر اليوم.' },
-      // Unit 7
-      { unit: 7, term: 'dented', meaningAr: 'منبعج / مضغوط للداخل', en: 'The car door was dented when the trolley struck it.', ar: 'انبعج باب السيارة عندما اصطدمت به العربة.' },
-      { unit: 7, term: 'cracked', meaningAr: 'متشقق / به شرخ', en: 'The glass screen is cracked with a line across it.', ar: 'الشاشة الزجاجية متشققة ويوجد خط عبرها.' },
-      { unit: 7, term: 'crushed', meaningAr: 'مهشم / مسحوق', en: 'The box was crushed under a heavy crate.', ar: 'تهشم الصندوق تحت صندوق شحن ثقيل.' },
-      { unit: 7, term: 'split', meaningAr: 'مشقوق طولياً', en: 'The rubber hose split under excessive pressure.', ar: 'انشق الخرطوم المطاطي تحت الضغط الزائد.' },
-      { unit: 7, term: 'twisted', meaningAr: 'ملتوٍ', en: 'Excessive torque left the drive shaft twisted.', ar: 'ترك عزم الدوران الزائد عمود الإدارة ملتويًا.' },
-      { unit: 7, term: 'firewall', meaningAr: 'جدار حماية شبكي', en: 'Check if the firewall is blocking the pop-ups.', ar: 'تحقق مما إذا كان جدار الحماية يمنع النوافذ المنبثقة.' },
-      { unit: 7, term: 'router', meaningAr: 'موجه بيانات / راوتر', en: 'The router connects computers to the internet.', ar: 'يربط جهاز التوجيه الحواسيب بالإنترنت.' },
-      { unit: 7, term: 'reboot', meaningAr: 'يعيد تشغيل النظام', en: 'Reboot the server if it stops responding.', ar: 'أعد تشغيل الخادم إذا توقف عن الاستجابة.' },
-      { unit: 7, term: 'uncheck', meaningAr: 'يزيل علامة التحديد', en: 'Uncheck the auto-update box before testing.', ar: 'أزل علامة التحديد من مربع التحديث التلقائي قبل الاختبار.' },
-      { unit: 7, term: 'refund', meaningAr: 'استرداد نقدي', en: 'The customer requested a full refund.', ar: 'طلب العميل استرداداً كاملاً للمبلغ.' },
-      { unit: 7, term: 'enc.', meaningAr: 'مرفقات الخطاب', en: 'Enc.: 3 engineering drawings attached.', ar: 'مرفق: 3 رسومات هندسية مرفقة.' }
-    ];
-
-    // Part 1 (Q1-50) + Part 2 (Q51-100)
-    const PART_1_QUESTIONS = [
-      { id: 1, part: 1, unit: 1, type: 'MCQ', skill: 'Vocabulary', tag: 'Phrasal Verbs', q: '1. To stop fuel from leaking during maintenance, you must ______ the main shut-off valve immediately.', options: { A: 'turn on', B: 'shut off', C: 'break down', D: 'speed up' }, answer: 'B', explanation: 'نستخدم shut off بمعنى يغلق أو يقطع التدفق للصمامات لمنع التسريب.', vocabExample: { en: 'Shut off the valve before servicing.', ar: 'أغلق الصمام قبل الصيانة.' } },
-      { id: 2, part: 1, unit: 1, type: 'MCQ', skill: 'Grammar', tag: 'by + -ing', q: '2. You can calibrate the pressure sensor ______ turning the fine-adjustment screw clockwise.', options: { A: 'by', B: 'of', C: 'with', D: 'for' }, answer: 'A', explanation: 'تُستخدم صيغة by + verb-ing لبيان الطريقة أو الكيفية.' },
-      { id: 3, part: 1, unit: 1, type: 'MCQ', skill: 'Grammar', tag: 'by means of', q: '3. The technician managed to elevate the heavy platform ______ a hydraulic lift.', options: { A: 'by means', B: 'by means of', C: 'in order', D: 'because of' }, answer: 'B', explanation: 'العبارة التقنية الصحيحة هي by means of وتعني بواسطة/عن طريق أداة.' },
-      { id: 4, part: 1, unit: 1, type: 'MCQ', skill: 'Grammar', tag: 'Negative Imperative', q: '4. ______ touch bare electrical wires while the power supply is energized.', options: { A: 'Do not', B: 'Not to', C: 'No', D: "Don't never" }, answer: 'A', explanation: 'النهي في صيغة الأمر يبدأ بـ Do not + المصدر المجرد.' },
-      { id: 5, part: 1, unit: 1, type: 'MCQ', skill: 'Vocabulary', tag: 'Phrasal Verbs', q: '5. Before inspecting the internal circuit, remember to ______ the primary power switch.', options: { A: 'plug in', B: 'switch off', C: 'run out', D: 'take up' }, answer: 'B', explanation: 'switch off تعني يفصل التيار أو يطفئ المفتاح الكهربائي.' },
-      { id: 6, part: 1, unit: 1, type: 'MCQ', skill: 'Vocabulary', tag: 'Linking Adverbs', q: '6. The gear rotates smoothly, ______ transferring torque to the driven pulley.', options: { A: 'by', B: 'thereby', C: 'so', D: 'into' }, answer: 'B', explanation: 'thereby تعني وبذلك/ومن ثم لبيان النتيجة الميكانيكية.' },
-      { id: 7, part: 1, unit: 1, type: 'MCQ', skill: 'Grammar', tag: 'Imperatives', q: '7. ______ the emergency handle downward to release stored hydraulic pressure.', options: { A: 'Pulling', B: 'Pulled', C: 'Pull', D: 'To pull' }, answer: 'C', explanation: 'جملة التعليمات تبدأ بالفعل المجرد Pull.' },
-      { id: 8, part: 1, unit: 1, type: 'MCQ', skill: 'Grammar', tag: 'by + -ing', q: '8. The coolant liquid cools the engine ______ absorbing excessive thermal energy.', options: { A: 'by means', B: 'by', C: 'to', D: 'from' }, answer: 'B', explanation: 'نستخدم by قبل absorbing لبيان آلية التبريد.' },
-      { id: 9, part: 1, unit: 1, type: 'TF', skill: 'Vocabulary', tag: 'Safety Controls', q: '9. An emergency stop button cuts off the electric current immediately when pressed.', options: { T: 'True', F: 'False' }, answer: 'T', explanation: 'عبارة صحيحة؛ زر الطوارئ يفصل التيار فوراً لحماية المشغل.' },
-      { id: 10, part: 1, unit: 2, type: 'MCQ', skill: 'Grammar', tag: 'Present Simple', q: '10. The chief mechanical engineer ______ the production site once every Monday morning.', options: { A: 'is visiting', B: 'visits', C: 'visited', D: 'was visiting' }, answer: 'B', explanation: 'التكرار المنتظم يأخذ المضارع البسيط (visits).' },
-      { id: 11, part: 1, unit: 2, type: 'MCQ', skill: 'Grammar', tag: 'Present Continuous', q: '11. Look at the control monitor! The generator temperature ______ dangerously fast.', options: { A: 'rises', B: 'is rising', C: 'will have risen', D: 'rose' }, answer: 'B', explanation: 'Look! تدل على حدث جارٍ الآن فنستخدم is rising.' },
-      { id: 12, part: 1, unit: 2, type: 'MCQ', skill: 'Grammar', tag: 'Past Simple', q: '12. The civil contractors ______ the foundation piling work late yesterday evening.', options: { A: 'complete', B: 'are completing', C: 'completed', D: 'will complete' }, answer: 'C', explanation: 'yesterday evening يدل على الماضي البسيط (completed).' },
-      { id: 13, part: 1, unit: 2, type: 'MCQ', skill: 'Grammar', tag: 'Timetable Future', q: '13. The scheduled maintenance flight ______ at 08:30 tomorrow as stated in the roster.', options: { A: 'leaves', B: 'is leaving', C: 'will leave', D: 'left' }, answer: 'A', explanation: 'الجداول والمواعيد الثابتة تستخدم المضارع البسيط (leaves).' },
-      { id: 14, part: 1, unit: 2, type: 'MCQ', skill: 'Grammar', tag: 'Evidence Prediction', q: '14. Look at those thick cracks along the concrete beam; the structural wall ______ collapse.', options: { A: 'will', B: 'is going to', C: 'shall', D: 'is to' }, answer: 'B', explanation: 'التنبؤ المبني على دليل مرئي يستخدم is going to.' },
-      { id: 15, part: 1, unit: 2, type: 'MCQ', skill: 'Grammar', tag: 'Present Continuous', q: '15. Maintenance personnel ______ the conveyor belt rollers at this precise moment.', options: { A: 'replace', B: 'are replacing', C: 'replaced', D: 'will replace' }, answer: 'B', explanation: 'at this precise moment يدل على المضارع المستمر (are replacing).' },
-      { id: 16, part: 1, unit: 2, type: 'MCQ', skill: 'Grammar', tag: 'Facts / Routines', q: '16. The pipeline ______ crude oil from the offshore rig directly to the coastal refinery.', options: { A: 'carries', B: 'is carrying', C: 'carry', D: 'are carrying' }, answer: 'A', explanation: 'الحقائق الوظيفية المستمرة تستخدم المضارع البسيط (carries).' },
-      { id: 17, part: 1, unit: 2, type: 'TF', skill: 'Grammar', tag: 'Past Simple', q: '17. The site electrician fixed the blown fuse three hours ago.', options: { T: 'True', F: 'False' }, answer: 'T', explanation: 'صحيح؛ three hours ago يتوافق مع الماضي البسيط fixed.' },
-      { id: 18, part: 1, unit: 4, type: 'MCQ', skill: 'Grammar', tag: 'Present Passive', q: '18. Impurities and metallic particles ______ from the oil by a dual-stage magnetic filter.', options: { A: 'remove', B: 'is removed', C: 'are removed', D: 'are removing' }, answer: 'C', explanation: 'الفاعل جمع والمبني للمجهول في المضارع: are removed.' },
-      { id: 19, part: 1, unit: 4, type: 'MCQ', skill: 'Grammar', tag: 'Purpose: so that', q: '19. The operator adjusts the regulator valve ______ the fluid flow remains constant.', options: { A: 'in order to', B: 'so that', C: 'for', D: 'because of' }, answer: 'B', explanation: 'so that يتبعها جملة كاملة لبيان الغرض.' },
-      { id: 20, part: 1, unit: 4, type: 'MCQ', skill: 'Grammar', tag: 'Purpose: for + -ing', q: '20. Heat exchangers are primarily used ______ transferring thermal energy between two fluids.', options: { A: 'to', B: 'for', C: 'so that', D: 'in order' }, answer: 'B', explanation: 'for يتبعها اسم الفعل (-ing) لبيان الوظيفة.' },
-      { id: 21, part: 1, unit: 4, type: 'MCQ', skill: 'Grammar', tag: 'Purpose: in order to', q: '21. The technician installed a bypass duct ______ prevent system over-pressurization.', options: { A: 'so that', B: 'in order to', C: 'for', D: 'because' }, answer: 'B', explanation: 'in order to يتبعها المصدر المجرد prevent.' },
-      { id: 22, part: 1, unit: 4, type: 'MCQ', skill: 'Grammar', tag: 'Relative Clauses', q: '22. A pyrometer is an electronic instrument ______ measures extremely high temperatures.', options: { A: 'who', B: 'which', C: 'where', D: 'whose' }, answer: 'B', explanation: 'which تُستخدم لغير العاقل والأجهزة.' },
-      { id: 23, part: 1, unit: 4, type: 'MCQ', skill: 'Grammar', tag: 'Relative Clauses', q: '23. The certified welder ______ assembled the high-pressure steam vessel is on site.', options: { A: 'which', B: 'who', C: 'where', D: 'when' }, answer: 'B', explanation: 'who تُستخدم للعاقل (welder).' },
-      { id: 24, part: 1, unit: 4, type: 'MCQ', skill: 'Grammar', tag: 'Present Passive', q: '24. In a thermal power plant, superheated steam ______ to spin the heavy turbine blades.', options: { A: 'uses', B: 'is used', C: 'are used', D: 'using' }, answer: 'B', explanation: 'steam غير معدود ويعامل مفرداً في المبني للمجهول: is used.' },
-      { id: 25, part: 1, unit: 4, type: 'TF', skill: 'Grammar', tag: 'Purpose Clauses', q: '25. Filters are installed in ventilation ducts so that dust particles cannot enter clean rooms.', options: { T: 'True', F: 'False' }, answer: 'T', explanation: 'صحيح؛ تركيب الفلاتر لمنع دخول الغبار واستخدام so that سليم.' },
-      { id: 26, part: 1, unit: 5, type: 'MCQ', skill: 'Vocabulary', tag: 'Technical Nouns', q: '26. A digital thermometer is a precise ______ used for checking operating temperatures.', options: { A: 'inspect', B: 'sensor', C: 'insulate', D: 'radiate' }, answer: 'B', explanation: 'sensor تعني مستشعر أو مجس.' },
-      { id: 27, part: 1, unit: 5, type: 'MCQ', skill: 'Vocabulary', tag: 'Materials', q: '27. An electrical ______ is an inert material designed to prevent the unwanted flow of electric current.', options: { A: 'conductor', B: 'generator', C: 'insulator', D: 'actuator' }, answer: 'C', explanation: 'insulator مادة عازلة للتيار الكهربائي.' },
-      { id: 28, part: 1, unit: 5, type: 'MCQ', skill: 'Grammar', tag: 'designed to', q: '28. This structural composite beam is specially ______ withstand high mechanical tension.', options: { A: 'designed to', B: 'design for', C: 'designed for', D: 'designing to' }, answer: 'A', explanation: 'designed to + المصدر المجرد لبيان غرض التصميم.' },
-      { id: 29, part: 1, unit: 5, type: 'MCQ', skill: 'Grammar', tag: 'used for + -ing', q: '29. An optical laser sensor is ______ detecting surface micro-cracks along the fuselage.', options: { A: 'used to', B: 'used for', C: 'designed', D: 'use to' }, answer: 'B', explanation: 'used for + verb-ing لبيان الاستخدام.' },
-      { id: 30, part: 1, unit: 5, type: 'MCQ', skill: 'Vocabulary', tag: 'Agent Nouns', q: '30. The qualified ______ operates heavy overhead cranes inside the fabrication yard.', options: { A: 'operate', B: 'operator', C: 'operation', D: 'operative' }, answer: 'B', explanation: 'operator اسم الفاعل الدال على مشغّل الرافعة.' },
-      { id: 31, part: 1, unit: 5, type: 'MCQ', skill: 'Grammar', tag: 'Defining Clauses', q: '31. A condenser is a mechanical device ______ converts vapor into liquid form through cooling.', options: { A: 'where', B: 'that', C: 'whose', D: 'who' }, answer: 'B', explanation: 'that أو which تُستخدم لتعريف الأجهزة.' },
-      { id: 32, part: 1, unit: 5, type: 'TF', skill: 'Vocabulary', tag: 'Valves', q: '32. A non-return valve is designed to allow liquid to flow backwards in two opposite directions.', options: { T: 'True', F: 'False' }, answer: 'F', explanation: 'خطأ؛ صمام عدم الرجوع يسمح بالتدفق في اتجاه واحد فقط.' },
-      { id: 33, part: 1, unit: 5, type: 'TF', skill: 'Vocabulary', tag: 'Machines', q: '33. An alternator is a machine that converts mechanical energy into alternating electrical current.', options: { T: 'True', F: 'False' }, answer: 'T', explanation: 'صحيح؛ المنوّب يحول الطاقة الميكانيكية إلى تيار متردد.' },
-      { id: 34, part: 1, unit: 6, type: 'MCQ', skill: 'Grammar', tag: 'Modal Passive', q: '34. Standard safety goggles and helmets ______ at all times inside the chemical plant.', options: { A: 'must wear', B: 'must be worn', C: 'are wearing', D: 'should wear' }, answer: 'B', explanation: 'صيغة المبني للمجهول مع must: must be worn.' },
-      { id: 35, part: 1, unit: 6, type: 'MCQ', skill: 'Grammar', tag: 'Modal Passive', q: '35. The main power supply ______ before any technician opens the transformer housing.', options: { A: 'must be disconnected', B: 'must disconnect', C: 'disconnects', D: 'has disconnected' }, answer: 'A', explanation: 'الإلزام في المبني للمجهول: must be disconnected.' },
-      { id: 36, part: 1, unit: 6, type: 'MCQ', skill: 'Grammar', tag: 'Conditional Inversion', q: '36. ______ a chemical fire break out, immediately activate the halon gas suppression system.', options: { A: 'If', B: 'Should', C: 'When', D: 'Unless' }, answer: 'B', explanation: 'Should في بداية الجملة الشرطية الرسمية يتبعها المصدر.' },
-      { id: 37, part: 1, unit: 6, type: 'MCQ', skill: 'Grammar', tag: 'Conditionals', q: '37. ______ the hydraulic pressure drops below 50 bar, the secondary auxiliary pump starts automatically.', options: { A: 'If', B: 'Should', C: 'Unless', D: 'Whether' }, answer: 'A', explanation: 'أداة الشرط القياسية If لربط الشرط بالنتيجة الآلية.' },
-      { id: 38, part: 1, unit: 6, type: 'MCQ', skill: 'Grammar', tag: 'Directions', q: '38. To reach the secondary control room, walk straight along the corridor and ______ left at the junction.', options: { A: 'turning', B: 'turn', C: 'to turn', D: 'turned' }, answer: 'B', explanation: 'التوجيهات المكانية تستخدم صيغة الأمر turn.' },
-      { id: 39, part: 1, unit: 6, type: 'MCQ', skill: 'Grammar', tag: 'Modal Passive', q: '39. Combustible solvents and waste rags ______ in designated fireproof steel bins.', options: { A: 'can store', B: 'should be stored', C: 'store', D: 'must store' }, answer: 'B', explanation: 'النصيحة/الإرشاد في المبني للمجهول: should be stored.' },
-      { id: 40, part: 1, unit: 6, type: 'TF', skill: 'Vocabulary', tag: 'Safety Rules', q: '40. Defective microchips should be repaired rather than discarded, even if cracked beyond recovery.', options: { T: 'True', F: 'False' }, answer: 'F', explanation: 'خطأ؛ الرقائق المتصدعة غير قابلة للإصلاح ويجب استبدالها.' },
-      { id: 41, part: 1, unit: 6, type: 'TF', skill: 'Vocabulary', tag: 'Emergency', q: '41. If an emergency siren sounds, all floor workers must evacuate to the muster station immediately.', options: { T: 'True', F: 'False' }, answer: 'T', explanation: 'صحيح؛ الإخلاء الفوري إلى نقطة التجمع واجب عند الإنذار.' },
-      { id: 42, part: 1, unit: 7, type: 'MCQ', skill: 'Grammar', tag: 'Deduction: must be', q: '42. The engine cannot start at all and the dashboard lights are completely dead; the battery ______ drained.', options: { A: 'must be', B: 'might not be', C: "can't be", D: 'could have' }, answer: 'A', explanation: 'must be للاستنتاج المؤكد الإيجابي في الحاضر.' },
-      { id: 43, part: 1, unit: 7, type: 'MCQ', skill: 'Grammar', tag: 'Deduction: might be', q: '43. The pressure gauge needle is vibrating slightly; there ______ a loose pneumatic seal somewhere.', options: { A: 'must not', B: 'might be', C: 'cannot be', D: "shouldn't" }, answer: 'B', explanation: 'might be للاحتمالية غير المؤكدة.' },
-      { id: 44, part: 1, unit: 7, type: 'MCQ', skill: 'Grammar', tag: "Deduction: can't be", q: "44. That high-voltage circuit ______ active; the main isolation breaker was padlocked open ten minutes ago.", options: { A: 'must be', B: "can't be", C: 'may be', D: 'should be' }, answer: 'B', explanation: "can't be للاستنتاج المنفي القاطع (استحالة وجود تيار)." },
-      { id: 45, part: 1, unit: 7, type: 'MCQ', skill: 'Grammar', tag: 'Suggestions', q: "45. Why don't we ______ the damaged bearings before running the endurance test?", options: { A: 'replacing', B: 'replace', C: 'replaced', D: 'to replace' }, answer: 'B', explanation: "بعد Why don't we نستخدم المصدر المجرد replace." },
-      { id: 46, part: 1, unit: 7, type: 'MCQ', skill: 'Grammar', tag: 'Suggestions', q: '46. How about ______ a digital caliper to verify the inner cylinder diameter?', options: { A: 'using', B: 'use', C: 'used', D: 'to use' }, answer: 'A', explanation: 'بعد How about نستخدم verb-ing (using).' },
-      { id: 47, part: 1, unit: 7, type: 'MCQ', skill: 'Grammar', tag: 'Past Passive', q: '47. The faulty hydraulic pump ______ by the field technician during the morning maintenance window.', options: { A: 'replaced', B: 'was replaced', C: 'were replaced', D: 'is replace' }, answer: 'B', explanation: 'المضخة مفردة والحدث في الماضي: was replaced.' },
-      { id: 48, part: 1, unit: 7, type: 'MCQ', skill: 'Grammar', tag: 'Past Passive', q: '48. All worn drive belts ______ during the scheduled overhaul last Tuesday.', options: { A: 'was changed', B: 'were changed', C: 'changed', D: 'are changed' }, answer: 'B', explanation: 'الأحزمة جمع والحدث في الماضي: were changed.' },
-      { id: 49, part: 1, unit: 7, type: 'TF', skill: 'Grammar', tag: 'Suggestions', q: '49. A technician could say: "Let\'s inspect the lubricating oil level before restarting the turbine."', options: { T: 'True', F: 'False' }, answer: 'T', explanation: 'صحيح؛ Let\'s + المصدر صيغة صحيحة للاقتراح.' },
-      { id: 50, part: 1, unit: 7, type: 'TF', skill: 'Grammar', tag: 'Deduction Meaning', q: '50. The phrase "The pump can\'t be overheating" indicates complete certainty that the pump is extremely hot.', options: { T: 'True', F: 'False' }, answer: 'F', explanation: "خطأ؛ can't be overheating تعني استنتاجاً بعدم السخونة." }
-    ];
-
-    const PART_2_QUESTIONS = [
-      { id: 51, part: 2, unit: 1, type: 'MCQ', skill: 'Vocabulary', tag: 'Pit-stop Actions', q: '51. During a high-speed Formula 1 pit stop, the pit crew must change all four tyres and ______ in less than three seconds.', options: { A: 'shut it off', B: 'send the car back out', C: 'break it down', D: 'speed down' }, answer: 'B', explanation: 'send the car back out تعني إعادة السيارة إلى الحلبة بعد الصيانة.' },
-      { id: 52, part: 2, unit: 1, type: 'MCQ', skill: 'Grammar', tag: 'Phrasal Word Order', q: '52. When using a separable phrasal verb with an object pronoun: "The valve is stuck; please ______ immediately."', options: { A: 'turn off it', B: 'turn it off', C: 'turn off them', D: 'turning it off' }, answer: 'B', explanation: 'الضمير يوضع بين الفعل وحرف الجر: turn it off.' },
-      { id: 53, part: 2, unit: 1, type: 'MCQ', skill: 'Grammar', tag: 'by means of', q: '53. The autonomous robot Murata Boy maintains dynamic stability on two wheels ______ ultrasonic sensors and gyroscopes.', options: { A: 'by means of', B: 'in order', C: 'so that', D: 'because' }, answer: 'A', explanation: 'by means of يتبعها الاسم الدال على الأداة أو المستشعر.' },
-      { id: 54, part: 2, unit: 1, type: 'MCQ', skill: 'Vocabulary', tag: 'Result Adverbs', q: '54. The driver stepped firmly on the accelerator pedal, ______ increasing the engine RPM.', options: { A: 'thereby', B: 'by', C: 'for', D: 'because' }, answer: 'A', explanation: 'thereby تربط الحدث بنتيجته المباشرة.' },
-      { id: 55, part: 2, unit: 1, type: 'MCQ', skill: 'Grammar', tag: 'by means of', q: '55. The robotic arm grips the components tightly ______ suction pads.', options: { A: 'by means of', B: 'by means', C: 'so as', D: 'in order' }, answer: 'A', explanation: 'الصيغة الكاملة هي by means of suction pads.' },
-      { id: 56, part: 2, unit: 1, type: 'MCQ', skill: 'Grammar', tag: 'by + -ing', q: '56. Operators can reverse the motor direction ______ flicking the red toggle switch.', options: { A: 'by', B: 'to', C: 'with', D: 'of' }, answer: 'A', explanation: 'by + flicking يوضح كيفية عكس اتجاه المحرك.' },
-      { id: 57, part: 2, unit: 1, type: 'TF', skill: 'Grammar', tag: 'Phrasal Word Order', q: '57. It is grammatically acceptable in technical manuals to say: "Switch off it before maintenance."', options: { T: 'True', F: 'False' }, answer: 'F', explanation: 'خطأ؛ الصحيح Switch it off before maintenance.' },
-      { id: 58, part: 2, unit: 1, type: 'TF', skill: 'Vocabulary', tag: 'Teamwork', q: '58. A pit-stop crew relies on synchronized team coordination to refuel and replace tyres within seconds.', options: { T: 'True', F: 'False' }, answer: 'T', explanation: 'صحيح؛ التنسيق الجماعي أساس سرعة فرق الصيانة.' },
-      { id: 59, part: 2, unit: 2, type: 'MCQ', skill: 'Grammar', tag: 'Present Simple', q: '59. As site maintenance supervisor, Mark ______ a team of twelve electro-mechanical technicians.', options: { A: 'supervises', B: 'is supervising', C: 'supervise', D: 'supervised' }, answer: 'A', explanation: 'supervises تعبر عن المسؤولية الوظيفية الدائمة.' },
-      { id: 60, part: 2, unit: 2, type: 'MCQ', skill: 'Vocabulary', tag: 'Collocations', q: '60. In the company organizational chart, the junior lab technicians report directly ______ the quality assurance director.', options: { A: 'at', B: 'to', C: 'with', D: 'for' }, answer: 'B', explanation: 'report to تعني يتبع إدارياً لـ.' },
-      { id: 61, part: 2, unit: 2, type: 'MCQ', skill: 'Vocabulary', tag: 'Work Status', q: '61. Engineer Khalid is currently unavailable because he is on annual ______ until next Monday.', options: { A: 'duty', B: 'leave', C: 'shift', D: 'roster' }, answer: 'B', explanation: 'on annual leave تعني في إجازة سنوية.' },
-      { id: 62, part: 2, unit: 2, type: 'MCQ', skill: 'Vocabulary', tag: 'Work Status', q: '62. Technician Tariq is ______ tonight; he must monitor the steam boilers throughout the night shift.', options: { A: 'on leave', B: 'on duty', C: 'off duty', D: 'in vacation' }, answer: 'B', explanation: 'on duty تعني على رأس العمل في نوبة الليلة.' },
-      { id: 63, part: 2, unit: 2, type: 'MCQ', skill: 'Vocabulary', tag: 'Correspondence', q: "63. In formal technical correspondence, which closing formula is standard when starting with a recipient's name?", options: { A: 'Yours sincerely', B: 'Yours faithfully', C: 'Cheers', D: 'Best regard' }, answer: 'A', explanation: 'نستخدم Yours sincerely عند ذكر اسم المرسل إليه.' },
-      { id: 64, part: 2, unit: 2, type: 'MCQ', skill: 'Grammar', tag: 'Subject-Verb Agreement', q: '64. Choose the sentence that is grammatically correct:', options: { A: 'The technician maintains the equipment daily.', B: 'The technician maintain the equipment daily.', C: 'The technician is maintain the equipment daily.', D: 'The technician maintaining the equipment daily.' }, answer: 'A', explanation: 'الفاعل المفرد يأخذ maintains في المضارع البسيط.' },
-      { id: 65, part: 2, unit: 2, type: 'TF', skill: 'Vocabulary', tag: 'Shifts', q: '65. Working the graveyard shift means working during normal daytime office hours.', options: { T: 'True', F: 'False' }, answer: 'F', explanation: 'خطأ؛ graveyard shift هي وردية منتصف الليل حتى الصباح.' },
-      { id: 66, part: 2, unit: 2, type: 'TF', skill: 'Vocabulary', tag: 'Emails', q: '66. "I look forward to hearing from you" is a standard professional closing remark in engineering emails.', options: { T: 'True', F: 'False' }, answer: 'T', explanation: 'صحيح؛ عبارة ختامية رسمية شائعة.' },
-      { id: 67, part: 2, unit: 4, type: 'MCQ', skill: 'Vocabulary', tag: 'Handling Equipment', q: '67. In the bulk handling system, gravel is carried continuously upward along an inclined ______.', options: { A: 'chute', B: 'conveyor belt', C: 'scoop', D: 'nozzle' }, answer: 'B', explanation: 'conveyor belt سير ناقل مستمر للمواد.' },
-      { id: 68, part: 2, unit: 4, type: 'MCQ', skill: 'Vocabulary', tag: 'Plant Components', q: '68. Excess packaging materials slide down a metal ______ directly into the sorting hopper.', options: { A: 'chute', B: 'weld', C: 'bolt', D: 'sensor' }, answer: 'A', explanation: 'chute مجرى انحدار مائل.' },
-      { id: 69, part: 2, unit: 4, type: 'MCQ', skill: 'Grammar', tag: 'Past Passive', q: '69. Two heavy steel plates ______ together with an electric arc welder yesterday afternoon.', options: { A: 'were welded', B: 'was welded', C: 'are welded', D: 'weld' }, answer: 'A', explanation: 'الفاعل جمع والزمن ماضٍ: were welded.' },
-      { id: 70, part: 2, unit: 4, type: 'MCQ', skill: 'Grammar', tag: 'Present Passive', q: '70. Each support flange ______ tightly to the concrete floor with four anchor bolts.', options: { A: 'is bolted', B: 'are bolted', C: 'bolting', D: 'bolted of' }, answer: 'A', explanation: 'Each support flange مفرد: is bolted.' },
-      { id: 71, part: 2, unit: 4, type: 'MCQ', skill: 'Vocabulary', tag: 'Excavation', q: '71. The mechanical excavator uses a large curved ______ to dig foundation trenches.', options: { A: 'nozzle', B: 'scoop', C: 'chute', D: 'belt' }, answer: 'B', explanation: 'scoop مغرفة الحفر المقوسة.' },
-      { id: 72, part: 2, unit: 4, type: 'MCQ', skill: 'Grammar', tag: 'Passive Questions', q: '72. Which passive question form is grammatically correct?', options: { A: 'How is the oil filtered?', B: 'How the oil is filtered?', C: 'How does the oil filtered?', D: 'How is filtered the oil?' }, answer: 'A', explanation: 'ترتيب السؤال المجهول: How + is + subject + past participle.' },
-      { id: 73, part: 2, unit: 4, type: 'MCQ', skill: 'Grammar', tag: 'Purpose: in order to', q: '73. Safety goggles are worn by chemical operators ______ protect their eyes from acid splashes.', options: { A: 'in order to', B: 'so that', C: 'for', D: 'because' }, answer: 'A', explanation: 'in order to + المصدر المجرد protect.' },
-      { id: 74, part: 2, unit: 4, type: 'TF', skill: 'Vocabulary', tag: 'Joining Methods', q: '74. Welding is a permanent joining process, whereas bolting allows parts to be disassembled later.', options: { T: 'True', F: 'False' }, answer: 'T', explanation: 'صحيح؛ اللحام دائم والبراغي قابلة للفك.' },
-      { id: 75, part: 2, unit: 4, type: 'TF', skill: 'Grammar', tag: 'Passive Function', q: '75. In the passive sentence "Crude oil is refined into gasoline," the focus is on the action rather than the actor.', options: { T: 'True', F: 'False' }, answer: 'T', explanation: 'صحيح؛ المبني للمجهول يركز على العملية.' },
-      { id: 76, part: 2, unit: 5, type: 'MCQ', skill: 'Vocabulary', tag: 'Tools', q: '76. A hand tool designed to tighten or loosen hexagonal nuts and bolts is called a ______.', options: { A: 'wrench', B: 'cylinder', C: 'pyrometer', D: 'nozzle' }, answer: 'A', explanation: 'wrench مفتاح الربط.' },
-      { id: 77, part: 2, unit: 5, type: 'MCQ', skill: 'Vocabulary', tag: '3D Shapes', q: '77. A completely round three-dimensional geometric body is known in engineering geometry as a ______.', options: { A: 'cone', B: 'sphere', C: 'cylinder', D: 'cube' }, answer: 'B', explanation: 'sphere كرة هندسية ثلاثية الأبعاد.' },
-      { id: 78, part: 2, unit: 5, type: 'MCQ', skill: 'Vocabulary', tag: '3D Shapes', q: '78. A solid figure with a circular base that tapers uniformly to a sharp point at the top is a ______.', options: { A: 'cylinder', B: 'cone', C: 'sphere', D: 'triangle' }, answer: 'B', explanation: 'cone مخروط.' },
-      { id: 79, part: 2, unit: 5, type: 'MCQ', skill: 'Vocabulary', tag: 'Mechanical Parts', q: '79. Hydraulic fluid is pumped into the piston ______ to generate linear driving force.', options: { A: 'cylinder', B: 'sphere', C: 'cone', D: 'wrench' }, answer: 'A', explanation: 'cylinder أسطوانة المكبس.' },
-      { id: 80, part: 2, unit: 5, type: 'MCQ', skill: 'Vocabulary', tag: 'Agent Nouns', q: '80. Form the agent noun from the verb "navigate": An aircraft ______ calculates headings.', options: { A: 'navigation', B: 'navigator', C: 'navigatee', D: 'navigant' }, answer: 'B', explanation: 'navigator هو الملّاح.' },
-      { id: 81, part: 2, unit: 5, type: 'MCQ', skill: 'Grammar', tag: 'Relative Clauses', q: '81. The lab technician tested the alloy sample ______ has the highest tensile strength.', options: { A: 'who', B: 'which', C: 'where', D: 'whose' }, answer: 'B', explanation: 'which تُستخدم لغير العاقل (sample).' },
-      { id: 82, part: 2, unit: 5, type: 'TF', skill: 'Vocabulary', tag: 'Materials', q: '82. Copper is a ductile metal which conducts electricity efficiently.', options: { T: 'True', F: 'False' }, answer: 'T', explanation: 'صحيح؛ النحاس موصل جيد ومرن.' },
-      { id: 83, part: 2, unit: 5, type: 'TF', skill: 'Vocabulary', tag: 'Tools', q: '83. An adjustable wrench can fit various bolt head sizes because its jaw opening can be widened or narrowed.', options: { T: 'True', F: 'False' }, answer: 'T', explanation: 'صحيح؛ مفتاح الربط القابل للتعديل يناسب عدة مقاسات.' },
-      { id: 84, part: 2, unit: 6, type: 'MCQ', skill: 'Vocabulary', tag: 'Warehouse', q: '84. Keep the warehouse ______ clear of pallets and boxes to ensure unimpeded forklift passage.', options: { A: 'aisle', B: 'gantry', C: 'underpass', D: 'slip road' }, answer: 'A', explanation: 'aisle ممر المستودع.' },
-      { id: 85, part: 2, unit: 6, type: 'MCQ', skill: 'Vocabulary', tag: 'Logistics', q: '85. The wooden platform used to store, stack, and move unitized cargo with a forklift is called a ______.', options: { A: 'ramp', B: 'pallet', C: 'strap', D: 'chute' }, answer: 'B', explanation: 'pallet منصة خشبية للتحميل.' },
-      { id: 86, part: 2, unit: 6, type: 'MCQ', skill: 'Vocabulary', tag: 'Securing Cargo', q: '86. Secure the shipping cartons with high-tensile polyester ______ before moving the pallet.', options: { A: 'straps', B: 'aisles', C: 'slips', D: 'cones' }, answer: 'A', explanation: 'straps أحزمة تثبيت.' },
-      { id: 87, part: 2, unit: 6, type: 'MCQ', skill: 'Vocabulary', tag: 'Labels', q: '87. Handle these laboratory glassware containers carefully because they are extremely ______.', options: { A: 'perishable', B: 'fragile', C: 'rigid', D: 'flammable' }, answer: 'B', explanation: 'fragile قابل للكسر.' },
-      { id: 88, part: 2, unit: 6, type: 'MCQ', skill: 'Vocabulary', tag: 'Labels', q: '88. Fresh vaccines and milk products are ______ cargo that must be stored inside refrigerated units.', options: { A: 'perishable', B: 'fragile', C: 'combustible', D: 'inert' }, answer: 'A', explanation: 'perishable سريع التلف.' },
-      { id: 89, part: 2, unit: 6, type: 'MCQ', skill: 'Vocabulary', tag: 'Roads', q: '89. To leave the motorway, take the upcoming ______ on your right.', options: { A: 'slip road', B: 'roundabout', C: 'gantry', D: 'flyover' }, answer: 'A', explanation: 'slip road ممر الخروج/الدخول السريع.' },
-      { id: 90, part: 2, unit: 6, type: 'MCQ', skill: 'Vocabulary', tag: 'Roads', q: '90. Highway electronic message signs are suspended above traffic lanes on an overhead steel ______.', options: { A: 'underpass', B: 'gantry', C: 'ramp', D: 'aisle' }, answer: 'B', explanation: 'gantry هيكل الإشارات العلوي.' },
-      { id: 91, part: 2, unit: 6, type: 'Grammar', tag: 'must not', q: '91. You ______ enter the chemical storage room without an organic vapor mask; it is strictly prohibited.', options: { A: "don't have to", B: 'must not', C: "shouldn't to", D: 'might not' }, answer: 'B', explanation: 'must not تفيد المنع الصريح.' },
-      { id: 92, part: 2, unit: 6, type: 'TF', skill: 'Grammar', tag: "don't have to vs must not", q: '92. "You don\'t have to calibrate the sensor today" means it is optional, whereas "You must not" implies prohibition.', options: { T: 'True', F: 'False' }, answer: 'T', explanation: 'صحيح؛ don\'t have to اختياري وmust not ممنوع.' },
-      { id: 93, part: 2, unit: 7, type: 'MCQ', skill: 'Vocabulary', tag: 'Damage', q: '93. The packaging box was completely ______ after a heavy shipping crate was accidentally placed on top of it.', options: { A: 'crushed', B: 'scratched', C: 'burnt', D: 'unfastened' }, answer: 'A', explanation: 'crushed مهشم تحت ضغط ثقيل.' },
-      { id: 94, part: 2, unit: 7, type: 'MCQ', skill: 'Vocabulary', tag: 'Damage', q: '94. The metal car door was slightly ______ when the trolley struck it, leaving a sunken depression.', options: { A: 'split', B: 'dented', C: 'cracked', D: 'twisted' }, answer: 'B', explanation: 'dented منبعج للداخل.' },
-      { id: 95, part: 2, unit: 7, type: 'MCQ', skill: 'Vocabulary', tag: 'Damage', q: '95. Excessive torsional stress caused the drive shaft to become severely ______.', options: { A: 'twisted', B: 'split', C: 'dented', D: 'crushed' }, answer: 'A', explanation: 'twisted ملتوٍ.' },
-      { id: 96, part: 2, unit: 7, type: 'MCQ', skill: 'Vocabulary', tag: 'IT Support', q: '96. To protect the internal network from malicious cyber traffic, administrators install a security ______.', options: { A: 'router', B: 'firewall', C: 'attachment', D: 'reboot' }, answer: 'B', explanation: 'firewall جدار حماية.' },
-      { id: 97, part: 2, unit: 7, type: 'MCQ', skill: 'Vocabulary', tag: 'IT Support', q: '97. If the operating system stops responding, the technician must ______ the server.', options: { A: 'uncheck', B: 'reboot', C: 'attach', D: 'reject' }, answer: 'B', explanation: 'reboot إعادة تشغيل.' },
-      { id: 98, part: 2, unit: 7, type: 'MCQ', skill: 'Vocabulary', tag: 'Complaints', q: '98. The customer requested a full monetary ______ because the replacement item was out of stock.', options: { A: 'refund', B: 'replace', C: 'reject', D: 'repair' }, answer: 'A', explanation: 'refund استرداد نقدي.' },
-      { id: 99, part: 2, unit: 7, type: 'MCQ', skill: 'Grammar', tag: 'Past Deduction', q: '99. The technician was not present during the equipment failure; he ______ the critical warning alarm.', options: { A: 'must have missed', B: 'must miss', C: 'could missed', D: 'can miss' }, answer: 'A', explanation: 'must have + التصريف الثالث للاستنتاج في الماضي.' },
-      { id: 100, part: 2, unit: 7, type: 'TF', skill: 'Vocabulary', tag: 'Letters', q: '100. In business and technical letters, the abbreviation "Enc." stands for enclosed documents.', options: { T: 'True', F: 'False' }, answer: 'T', explanation: 'صحيح؛ Enc. تعني المرفقات.' }
-    ];
-
-    const QUESTIONS = [...PART_1_QUESTIONS, ...PART_2_QUESTIONS];
-
-    // Concise Grammar Rules per Unit (Study First Mode)
     const GRAMMAR_RULES = [
       {
         unit: 1,
-        title: 'Unit 1: Action (الأمر والأفعال المركبة)',
+        title: 'Unit 1: Action',
         rules: [
-          { name: 'Imperatives (صيغة الأمر)', rule: 'للتعليمات نبدأ بالفعل المجرد بدون فاعل، وللنهي نستخدم Do not / Don\'t.', example: 'Pull the handle. / Do not touch live wires.' },
-          { name: 'Phrasal Verbs + Pronoun', rule: 'إذا كان المفعول به ضميراً (it / them) نضعه في المنتصف بين الفعل وحرف الجر.', example: 'Turn it off. / Take them off. (✗ Turn off it)' },
-          { name: 'Method (by + -ing / by means of)', rule: 'by + verb-ing لبيان الطريقة، وby means of + noun للأداة أو الجهاز.', example: 'Calibrate by turning the screw. / Lift by means of a jack.' }
+          { name: 'Imperatives (صيغة الأمر)', rule: 'لإعطاء تعليمات مباشرة نبدأ بالمصدر الصريح، وللنهي نستخدم Do not / Don\'t.', example: 'Pull the handle down. / Do not touch bare wires.' },
+          { name: 'Phrasal Verbs + Pronouns', rule: 'مع الضمير (it / them) يوضع الضمير في الوسط بين الفعل وحرف الجر.', example: 'Turn it off. (✓) | Take them off. (✓)' },
+          { name: 'Method: by + -ing / by means of', rule: 'by + V-ing للطريقة، وby means of + noun للأداة أو الوسيلة.', example: 'Start it by pulling the cord. / Elevate by means of a hydraulic lift.' }
         ]
       },
       {
         unit: 2,
-        title: 'Unit 2: Work (الأزمنة والمستقبل)',
+        title: 'Unit 2: Work',
         rules: [
-          { name: 'Present Simple vs Continuous', rule: 'المضارع البسيط للروتين والحقائق الثابتة والمواعيد الرسمية، والمستمر للحدث الجاري الآن.', example: 'He visits every Monday. / Look! The temperature is rising.' },
-          { name: 'Future Forms (will / going to)', rule: 'going to للتنبؤ المبني على دليل مرئي، والمضارع البسيط لجداول المواعيد الثابتة.', example: 'It has cracks; it is going to collapse. / The flight leaves at 08:30.' },
-          { name: 'Past Simple (الماضي البسيط)', rule: 'لحدث انتهى في وقت محدد بالماضي (yesterday / ago). انتبه: بعد didn\'t وDid يرجع الفعل للمصدر.', example: 'They completed the work yesterday. / Did you finish?' }
+          { name: 'Present Simple vs Continuous', rule: 'المضارع البسيط للروتين والحقائق، والمستمر لما يحدث الآن أو مؤقتاً.', example: 'He visits every Monday. / The temperature is rising now!' },
+          { name: 'Future Forms', rule: 'المضارع البسيط للجداول الثابتة، وgoing to للتنبؤ المبني على دليل حاضر.', example: 'The flight leaves at 08:30. / It is going to collapse.' },
+          { name: 'Past Simple & Collocations', rule: 'الماضي البسيط مع yesterday/ago، وانتبه لتعبيرات: report to, on duty, on leave.', example: 'They completed the work yesterday. / Technicians report to the director.' }
         ]
       },
       {
         unit: 4,
-        title: 'Unit 4: Processes (المبني للمجهول والغرض)',
+        title: 'Unit 4: Processes',
         rules: [
-          { name: 'Present & Past Passive', rule: 'التركيز على العملية لا الفاعل: am/is/are + V3 (مضارع) و was/were + V3 (ماضٍ).', example: 'Impurities are removed. / Two plates were welded.' },
-          { name: 'Purpose (to / in order to / for / so that)', rule: 'to / in order to + مصدر، و for + verb-ing، و so that + جملة كاملة.', example: 'in order to prevent / for transferring / so that flow remains constant.' },
-          { name: 'Relative Clauses (which / who)', rule: 'which للأجهزة وغير العاقل، و who للأشخاص والمهن الفنية.', example: 'a device which measures heat / the welder who assembled it.' }
+          { name: 'Present Passive', rule: 'نستخدم is/are + past participle للتركيز على العملية لا الفاعل.', example: 'Impurities are removed by a filter. / Steam is used to spin turbines.' },
+          { name: 'Purpose: to / for / so that', rule: 'in order to + مصدر، for + V-ing، وso that + جملة كاملة.', example: 'Installed to prevent pressure / used for transferring / so that dust cannot enter.' },
+          { name: 'Relative Clauses (which / who)', rule: 'which لغير العاقل والأجهزة، وwho للأشخاص والمهن.', example: 'A pyrometer which measures heat. / The welder who assembled it.' }
         ]
       },
       {
         unit: 5,
-        title: 'Unit 5: Descriptions (الاستخدام والتعريفات)',
+        title: 'Unit 5: Descriptions',
         rules: [
-          { name: 'Describing Uses', rule: 'used for + verb-ing، و used to / designed to + مصدر مجرد.', example: 'used for detecting cracks / designed to withstand tension.' },
-          { name: 'Agent Nouns & Shapes', rule: 'أسماء الفاعل (operate → operator) والصفات الهندسية (sphere → spherical).', example: 'The operator uses a cylindrical tank.' },
-          { name: 'Defining Clauses', rule: 'الاسم + is a + النوع + which/that/who + الوظيفة (بدون فاصلة قبل which).', example: 'A condenser is a device that converts vapor into liquid.' }
+          { name: 'used for / used to / designed to', rule: 'used for + V-ing، بينما used to / designed to + المصدر.', example: 'Used for detecting cracks. / Designed to withstand tension.' },
+          { name: 'Agent Nouns & Shapes', rule: 'اشتقاق الفاعل/الأداة بـ -er/-or، ومعرفة المجسمات (sphere, cone, cylinder).', example: 'operate → operator / navigate → navigator.' },
+          { name: 'Defining Relative Clauses', rule: 'التعريف: الشيء + نوعه + which/who/that + الوظيفة (بدون فاصلة).', example: 'A condenser is a device that converts vapor into liquid.' }
         ]
       },
       {
         unit: 6,
-        title: 'Unit 6: Procedures (الإلزام والشرط والتوجيهات)',
+        title: 'Unit 6: Procedures',
         rules: [
-          { name: 'Modal Passive', rule: 'صيغة المبني للمجهول مع الأفعال الناقصة: modal + be + V3 (بدون to بعد must/should).', example: 'Helmets must be worn. / Solvents should be stored.' },
-          { name: 'must not vs don\'t have to', rule: 'must not تعني ممنوع بتاتاً، بينما don\'t have to تعني اختياري (غير ضروري).', example: 'You must not enter without a mask. / You don\'t have to test it today.' },
-          { name: 'Emergency Conditionals', rule: 'بعد If نستخدم المضارع البسيط (وليس will). يمكن استخدام Should في بداية الجملة الرسمية.', example: 'If pressure drops, the pump starts. / Should a fire break out, evacuate.' }
+          { name: 'Modal Passive', rule: 'Modal + be + past participle لقواعد السلامة.', example: 'Goggles must be worn. / Solvents should be stored safely.' },
+          { name: 'must not vs don\'t have to', rule: 'must not = ممنوع بتاتاً، don\'t have to = غير ضروري / اختياري.', example: 'You must not enter without a mask. / You don\'t have to calibrate it today.' },
+          { name: 'Emergency Conditionals', rule: 'If + مضارع بسيط (بدون will)، ويمكن استخدام Should في البداية رسمياً.', example: 'If the pressure drops, it starts. / Should a fire break out, activate the system.' }
         ]
       },
       {
         unit: 7,
-        title: 'Unit 7: Services (الاستنتاج والاقتراح والماضي المجهول)',
+        title: 'Unit 7: Services',
         rules: [
-          { name: 'Deduction (must / might / can\'t)', rule: 'must للتأكد الإيجابي، might للاحتمال، can\'t للاستحالة. للماضي: modal + have + V3.', example: 'The battery must be dead. / It can\'t be active. / He must have missed it.' },
-          { name: 'Suggestions (الاقتراحات)', rule: 'Why don\'t we / Let\'s + مصدر مجرد. How about / Try + verb-ing.', example: 'Why don\'t we replace it? / How about using a caliper?' },
-          { name: 'Past Passive', rule: 'was للمفرد و were للجمع + التصريف الثالث (V3).', example: 'The pump was replaced. / All belts were changed.' }
+          { name: 'Deduction (الاستنتاج)', rule: 'must be مؤكد، might/may/could محتمل، can\'t be مستحيل، وللماضي: modal + have + P.P.', example: 'The battery must be drained. / He must have missed the alarm.' },
+          { name: 'Suggestions (الاقتراحات)', rule: 'Why don\'t we / Let\'s + مصدر، وHow about / Try + V-ing.', example: 'Why don\'t we replace it? / How about using a caliper?' },
+          { name: 'Past Passive', rule: 'was/were + past participle لوصف أعمال الصيانة المكتملة في الماضي.', example: 'The pump was replaced. / All worn belts were changed.' }
         ]
       }
     ];
 
-    let state = {
+    const QUESTIONS = [
+      // Unit 1 (1-9)
+      { id: 1, part: 1, unit: 1, skill: 'Vocabulary', type: 'MCQ', q: 'To stop fuel from leaking during maintenance, you must ______ the main shut-off valve immediately.', opts: ['turn on','shut off','break down','speed up'], answer: 'B', exp: 'نستخدم الفعل المركب shut off بمعنى "يغلق أو يقطع التدفق" للمحابس والصمامات.' },
+      { id: 2, part: 1, unit: 1, skill: 'Grammar', type: 'MCQ', q: 'You can calibrate the pressure sensor ______ turning the fine-adjustment screw clockwise.', opts: ['by','of','with','for'], answer: 'A', exp: 'تُستخدم صيغة by + gerund (-ing) للتعبير عن الطريقة أو الكيفية.' },
+      { id: 3, part: 1, unit: 1, skill: 'Grammar', type: 'MCQ', q: 'The technician managed to elevate the heavy platform ______ a hydraulic lift.', opts: ['by means','by means of','in order','because of'], answer: 'B', exp: 'التعبير التقني الصحيح هو by means of ويعني "بواسطة / عن طريق" أداة أو جهاز.' },
+      { id: 4, part: 1, unit: 1, skill: 'Grammar', type: 'MCQ', q: '______ touch bare electrical wires while the power supply is energized.', opts: ['Do not','Not to','No',"Don't never"], answer: 'A', exp: 'صيغة النهي أو الأمر المنفي تبدأ بـ Do not متبوعة بالمصدر الصريح.' },
+      { id: 5, part: 1, unit: 1, skill: 'Vocabulary', type: 'MCQ', q: 'Before inspecting the internal circuit, remember to ______ the primary power switch.', opts: ['plug in','switch off','run out','take up'], answer: 'B', exp: 'الفعل switch off يعني "يفصل التيار / يطفئ" المفتاح الكهربائي.' },
+      { id: 6, part: 1, unit: 1, skill: 'Vocabulary', type: 'MCQ', q: 'The gear rotates smoothly, ______ transferring torque to the driven pulley.', opts: ['by','thereby','so','into'], answer: 'B', exp: 'الظرف الرابط thereby يعني "وبذلك / ومن ثم" لبيان النتيجة المترتبة.' },
+      { id: 7, part: 1, unit: 1, skill: 'Grammar', type: 'MCQ', q: '______ the emergency handle downward to release stored hydraulic pressure.', opts: ['Pulling','Pulled','Pull','To pull'], answer: 'C', exp: 'تبدأ جملة التعليمات الإلزامية بالمصدر الصريح (Pull) بدون إضافات.' },
+      { id: 8, part: 1, unit: 1, skill: 'Grammar', type: 'MCQ', q: 'The coolant liquid cools the engine ______ absorbing excessive thermal energy from the combustion chambers.', opts: ['by means','by','to','from'], answer: 'B', exp: 'نستخدم by متبوعاً بصيغة -ing (by absorbing) لبيان آلية العمل.' },
+      { id: 9, part: 1, unit: 1, skill: 'Vocabulary', type: 'TF', q: 'An emergency stop button cuts off the electric current immediately when pressed.', opts: ['T','F'], answer: 'T', exp: 'صحيح؛ زر التوقف في الطوارئ مصمم لقطع التيار فوراً لحماية المشغل والآلة.' },
+
+      // Unit 2 (10-17)
+      { id: 10, part: 1, unit: 2, skill: 'Grammar', type: 'MCQ', q: 'The chief mechanical engineer ______ the production site once every Monday morning.', opts: ['is visiting','visits','visited','was visiting'], answer: 'B', exp: 'نستخدم المضارع البسيط (visits) للحدث الروتيني المتكرر (once every Monday).' },
+      { id: 11, part: 1, unit: 2, skill: 'Grammar', type: 'MCQ', q: 'Look at the control monitor! The generator temperature ______ dangerously fast.', opts: ['rises','is rising','will have risen','rose'], answer: 'B', exp: 'التعبير Look at...! يدل على حدث يقع الآن، لذا نستخدم المضارع المستمر (is rising).' },
+      { id: 12, part: 1, unit: 2, skill: 'Grammar', type: 'MCQ', q: 'The civil contractors ______ the foundation piling work late yesterday evening.', opts: ['complete','are completing','completed','will complete'], answer: 'C', exp: 'كلمة yesterday evening تشير للماضي البسيط (completed).' },
+      { id: 13, part: 1, unit: 2, skill: 'Grammar', type: 'MCQ', q: 'The scheduled maintenance flight ______ at 08:30 tomorrow as stated in the roster.', opts: ['leaves','is leaving','will leave','left'], answer: 'A', exp: 'نستخدم المضارع البسيط (leaves) للمواعيد الثابتة والجداول الرسمية.' },
+      { id: 14, part: 1, unit: 2, skill: 'Grammar', type: 'MCQ', q: 'Look at those thick cracks along the concrete beam; the structural wall ______ collapse.', opts: ['will','is going to','shall','is to'], answer: 'B', exp: 'نستخدم is going to للتنبؤ المستقبلي المبني على دليل مادي حاضر.' },
+      { id: 15, part: 1, unit: 2, skill: 'Grammar', type: 'MCQ', q: 'Maintenance personnel ______ the conveyor belt rollers at this precise moment.', opts: ['replace','are replacing','replaced','will replace'], answer: 'B', exp: 'عبارة at this precise moment تدل على الاستمرارية الآن (are replacing).' },
+      { id: 16, part: 1, unit: 2, skill: 'Grammar', type: 'MCQ', q: 'The pipeline ______ crude oil from the offshore rig directly to the coastal refinery.', opts: ['carries','is carrying','carry','are carrying'], answer: 'A', exp: 'الحقائق الوظيفية الدائمة تُصاغ بالمضارع البسيط المفرد (carries).' },
+      { id: 17, part: 1, unit: 2, skill: 'Grammar', type: 'TF', q: 'The site electrician fixed the blown fuse three hours ago.', opts: ['T','F'], answer: 'T', exp: 'صحيح؛ زمن الماضي البسيط (fixed) متوافق مع الدلالة الزمنية (three hours ago).' },
+
+      // Unit 4 (18-25)
+      { id: 18, part: 1, unit: 4, skill: 'Grammar', type: 'MCQ', q: 'Impurities and metallic particles ______ from the oil by a dual-stage magnetic filter.', opts: ['remove','is removed','are removed','are removing'], answer: 'C', exp: 'نائب الفاعل جمع، والمبني للمجهول في المضارع هو are removed.' },
+      { id: 19, part: 1, unit: 4, skill: 'Grammar', type: 'MCQ', q: 'The operator adjusts the regulator valve ______ the fluid flow remains constant.', opts: ['in order to','so that','for','because of'], answer: 'B', exp: 'نستخدم so that لأن بعدها جملة كاملة (فاعل + فعل).' },
+      { id: 20, part: 1, unit: 4, skill: 'Grammar', type: 'MCQ', q: 'Heat exchangers are primarily used ______ transferring thermal energy between two fluids.', opts: ['to','for','so that','in order'], answer: 'B', exp: 'نستخدم for عندما يتبعها اسم فعل ينتهي بـ -ing (transferring).' },
+      { id: 21, part: 1, unit: 4, skill: 'Grammar', type: 'MCQ', q: 'The technician installed a bypass duct ______ prevent system over-pressurization.', opts: ['so that','in order to','for','because'], answer: 'B', exp: 'نستخدم in order to لأن بعدها المصدر الصريح (prevent).' },
+      { id: 22, part: 1, unit: 4, skill: 'Grammar', type: 'MCQ', q: 'A pyrometer is an electronic instrument ______ measures extremely high temperatures.', opts: ['who','which','where','whose'], answer: 'B', exp: 'نستخدم which للأجهزة والأشياء غير العاقلة.' },
+      { id: 23, part: 1, unit: 4, skill: 'Grammar', type: 'MCQ', q: 'The certified welder ______ assembled the high-pressure steam vessel is on site.', opts: ['which','who','where','when'], answer: 'B', exp: 'نستخدم who للإشارة إلى الأشخاص والمهن (welder).' },
+      { id: 24, part: 1, unit: 4, skill: 'Grammar', type: 'MCQ', q: 'In a thermal power plant, superheated steam ______ to spin the heavy turbine blades.', opts: ['uses','is used','are used','using'], answer: 'B', exp: 'كلمة steam غير معدودة تعامل معاملة المفرد، والمجهول هو is used.' },
+      { id: 25, part: 1, unit: 4, skill: 'Grammar', type: 'TF', q: 'Filters are installed in ventilation ducts so that dust particles cannot enter clean rooms.', opts: ['T','F'], answer: 'T', exp: 'صحيح؛ تم استخدام so that مع جملة كاملة بشكل سليم.' },
+
+      // Unit 5 (26-33)
+      { id: 26, part: 1, unit: 5, skill: 'Vocabulary', type: 'MCQ', q: 'A digital thermometer is a precise ______ used for checking operating temperatures.', opts: ['inspect','sensor','insulate','radiate'], answer: 'B', exp: 'sensor تعني مستشعر / مجس دقيق لقياس درجات الحرارة.' },
+      { id: 27, part: 1, unit: 5, skill: 'Vocabulary', type: 'MCQ', q: 'An electrical ______ is an inert material designed to prevent the unwanted flow of electric current.', opts: ['conductor','generator','insulator','actuator'], answer: 'C', exp: 'insulator هو العازل الكهربائي، عكس الموصل conductor.' },
+      { id: 28, part: 1, unit: 5, skill: 'Grammar', type: 'MCQ', q: 'This structural composite beam is specially ______ withstand high mechanical tension.', opts: ['designed to','design for','designed for','designing to'], answer: 'A', exp: 'التعبير الصحيح قبل المصدر الصريح (withstand) هو designed to.' },
+      { id: 29, part: 1, unit: 5, skill: 'Grammar', type: 'MCQ', q: 'An optical laser sensor is ______ detecting surface micro-cracks along the fuselage.', opts: ['used to','used for','designed','use to'], answer: 'B', exp: 'نستخدم used for لأنه متبوع بصيغة -ing (detecting).' },
+      { id: 30, part: 1, unit: 5, skill: 'Vocabulary', type: 'MCQ', q: 'The qualified ______ operates heavy overhead cranes inside the fabrication yard.', opts: ['operate','operator','operation','operative'], answer: 'B', exp: 'اسم الفاعل الدال على مشغل الآلة هو operator.' },
+      { id: 31, part: 1, unit: 5, skill: 'Grammar', type: 'MCQ', q: 'A condenser is a mechanical device ______ converts vapor into liquid form through cooling.', opts: ['where','that','whose','who'], answer: 'B', exp: 'نستخدم that (أو which) لتعريف الأجهزة الميكانيكية.' },
+      { id: 32, part: 1, unit: 5, skill: 'Vocabulary', type: 'TF', q: 'A non-return valve is designed to allow liquid to flow backwards in two opposite directions.', opts: ['T','F'], answer: 'F', exp: 'خطأ؛ صمام عدم الرجوع يسمح بالتدفق في اتجاه واحد فقط.' },
+      { id: 33, part: 1, unit: 5, skill: 'Vocabulary', type: 'TF', q: 'An alternator is a machine that converts mechanical energy into alternating electrical current.', opts: ['T','F'], answer: 'T', exp: 'صحيح؛ المولد/المنوب (alternator) يحول الطاقة الميكانيكية إلى تيار متردد.' },
+
+      // Unit 6 (34-41)
+      { id: 34, part: 1, unit: 6, skill: 'Grammar', type: 'MCQ', q: 'Standard safety goggles and helmets ______ at all times inside the chemical plant.', opts: ['must wear','must be worn','are wearing','should wear'], answer: 'B', exp: 'صيغة المبني للمجهول مع الأفعال الناقصة هي Modal + be + P.P.' },
+      { id: 35, part: 1, unit: 6, skill: 'Grammar', type: 'MCQ', q: 'The main power supply ______ before any technician opens the transformer housing.', opts: ['must be disconnected','must disconnect','disconnects','has disconnected'], answer: 'A', exp: 'مصدر الطاقة يتلقى الفعل لذا يُبنى للمجهول: must be disconnected.' },
+      { id: 36, part: 1, unit: 6, skill: 'Grammar', type: 'MCQ', q: '______ a chemical fire break out, immediately activate the halon gas suppression system.', opts: ['If','Should','When','Unless'], answer: 'B', exp: 'نستخدم Should في بداية الجملة الشرطية الرسمية متبوعة بالمصدر.' },
+      { id: 37, part: 1, unit: 6, skill: 'Grammar', type: 'MCQ', q: '______ the hydraulic pressure drops below 50 bar, the secondary auxiliary pump starts automatically.', opts: ['If','Should','Unless','Whether'], answer: 'A', exp: 'جملة شرطية قياسية تعبر عن إجراء آلي نستخدم فيها If.' },
+      { id: 38, part: 1, unit: 6, skill: 'Grammar', type: 'MCQ', q: 'To reach the secondary control room, walk straight along the corridor and ______ left at the junction.', opts: ['turning','turn','to turn','turned'], answer: 'B', exp: 'لإعطاء التوجيهات المكانية نستخدم فعل الأمر بالمصدر المباشر (turn).' },
+      { id: 39, part: 1, unit: 6, skill: 'Grammar', type: 'MCQ', q: 'Combustible solvents and waste rags ______ in designated fireproof steel bins.', opts: ['can store','should be stored','store','must store'], answer: 'B', exp: 'المواد القابلة للاشتعال تُبنى للمجهول: should be stored.' },
+      { id: 40, part: 1, unit: 6, skill: 'Vocabulary', type: 'TF', q: 'Defective microchips should be repaired rather than discarded, even if cracked beyond recovery.', opts: ['T','F'], answer: 'F', exp: 'خطأ؛ الرقائق المشروخة غير القابلة للإصلاح يجب استبدالها والتخلص منها.' },
+      { id: 41, part: 1, unit: 6, skill: 'Vocabulary', type: 'TF', q: 'If an emergency siren sounds, all floor workers must evacuate to the muster station immediately.', opts: ['T','F'], answer: 'T', exp: 'صحيح؛ انطلاق صفارة الإنذار يستوجب الإخلاء الفوري لنقطة التجمع.' },
+
+      // Unit 7 (42-50)
+      { id: 42, part: 1, unit: 7, skill: 'Grammar', type: 'MCQ', q: 'The engine cannot start at all and the dashboard lights are completely dead; the battery ______ drained.', opts: ['must be','might not be',"can't be",'could have'], answer: 'A', exp: 'must be للاستنتاج المؤكد الإيجابي بناءً على دليل قوي.' },
+      { id: 43, part: 1, unit: 7, skill: 'Grammar', type: 'MCQ', q: 'The pressure gauge needle is vibrating slightly; there ______ a loose pneumatic seal somewhere.', opts: ['must not','might be','cannot be',"shouldn't"], answer: 'B', exp: 'might be للتعبير عن الاحتمالية وعدم اليقين القاطع.' },
+      { id: 44, part: 1, unit: 7, skill: 'Grammar', type: 'MCQ', q: 'That high-voltage circuit ______ active; the main isolation breaker was padlocked open ten minutes ago.', opts: ['must be',"can't be",'may be','should be'], answer: 'B', exp: "can't be للاستنتاج المنفي القاطع (استحالة أن تكون الدائرة مكهربة)." },
+      { id: 45, part: 1, unit: 7, skill: 'Grammar', type: 'MCQ', q: "Why don't we ______ the damaged bearings before running the endurance test?", opts: ['replacing','replace','replaced','to replace'], answer: 'B', exp: "بعد Why don't we نستخدم المصدر المجرد (replace)." },
+      { id: 46, part: 1, unit: 7, skill: 'Grammar', type: 'MCQ', q: 'How about ______ a digital caliper to verify the inner cylinder diameter?', opts: ['using','use','used','to use'], answer: 'A', exp: 'بعد How about نستخدم اسم الفعل المنتهي بـ -ing (using).' },
+      { id: 47, part: 1, unit: 7, skill: 'Grammar', type: 'MCQ', q: 'The faulty hydraulic pump ______ by the field technician during the morning maintenance window.', opts: ['replaced','was replaced','were replaced','is replace'], answer: 'B', exp: 'المضخة مفردة والحدث ماضٍ مكتمل: was replaced.' },
+      { id: 48, part: 1, unit: 7, skill: 'Grammar', type: 'MCQ', q: 'All worn drive belts ______ during the scheduled overhaul last Tuesday.', opts: ['was changed','were changed','changed','are changed'], answer: 'B', exp: 'أحزمة الإدارة جمع والحدث ماضٍ: were changed.' },
+      { id: 49, part: 1, unit: 7, skill: 'Grammar', type: 'TF', q: 'A technician could say: "Let\'s inspect the lubricating oil level before restarting the turbine."', opts: ['T','F'], answer: 'T', exp: "صحيح؛ أسلوب Let's + base verb قياسي وصحيح للاقتراحات." },
+      { id: 50, part: 1, unit: 7, skill: 'Grammar', type: 'TF', q: 'The phrase "The pump can\'t be overheating" indicates complete certainty that the pump is extremely hot.', opts: ['T','F'], answer: 'F', exp: "خطأ؛ can't be overheating تعني استنتاجاً قاطعاً بعدم السخونة أو استحالتها." },
+
+      // Part 2 - Unit 1 (51-58)
+      { id: 51, part: 2, unit: 1, skill: 'Vocabulary', type: 'MCQ', q: 'During a high-speed Formula 1 pit stop, the pit crew must change all four tyres and ______ in less than three seconds.', opts: ['shut it off','send the car back out','break it down','speed down'], answer: 'B', exp: 'الفعل المناسب لعودة سيارة السباق للحلبة هو send back out.' },
+      { id: 52, part: 2, unit: 1, skill: 'Grammar', type: 'MCQ', q: 'When using a separable phrasal verb with an object pronoun: "The valve is stuck; please ______ immediately."', opts: ['turn off it','turn it off','turn off them','turning it off'], answer: 'B', exp: 'الضمير it يجب أن يوضع في الوسط بين الفعل وحرف الجر: turn it off.' },
+      { id: 53, part: 2, unit: 1, skill: 'Grammar', type: 'MCQ', q: 'The autonomous robot Murata Boy maintains dynamic stability on two wheels ______ ultrasonic sensors and gyroscopes.', opts: ['by means of','in order','so that','because'], answer: 'A', exp: 'by means of تعني "بواسطة / عن طريق" ويتبعها اسم الأداة.' },
+      { id: 54, part: 2, unit: 1, skill: 'Vocabulary', type: 'MCQ', q: 'The driver stepped firmly on the accelerator pedal, ______ increasing the engine RPM.', opts: ['thereby','by','for','because'], answer: 'A', exp: 'thereby (وبذلك) تربط الحدث بنتيجته المباشرة.' },
+      { id: 55, part: 2, unit: 1, skill: 'Grammar', type: 'MCQ', q: 'The robotic arm grips the components tightly ______ suction pads.', opts: ['by means of','by means','so as','in order'], answer: 'A', exp: 'الصيغة الكاملة الصحيحة هي by means of.' },
+      { id: 56, part: 2, unit: 1, skill: 'Grammar', type: 'MCQ', q: 'In a high-speed assembly station, operators can reverse the motor direction ______ flicking the red toggle switch.', opts: ['by','to','with','of'], answer: 'A', exp: 'by + V-ing (by flicking) توضح كيفية تنفيذ الإجراء.' },
+      { id: 57, part: 2, unit: 1, skill: 'Grammar', type: 'TF', q: 'It is grammatically acceptable in technical manuals to say: "Switch off it before maintenance."', opts: ['T','F'], answer: 'F', exp: 'خطأ؛ الصحيح switch it off بوضع الضمير في الوسط.' },
+      { id: 58, part: 2, unit: 1, skill: 'Vocabulary', type: 'TF', q: 'A pit-stop crew relies on synchronized team coordination to refuel and replace tyres within seconds.', opts: ['T','F'], answer: 'T', exp: 'صحيح؛ فريق الصيانة السريعة يعتمد على التنسيق الجماعي الفائق.' },
+
+      // Part 2 - Unit 2 (59-66)
+      { id: 59, part: 2, unit: 2, skill: 'Vocabulary', type: 'MCQ', q: 'As site maintenance supervisor, Mark ______ a team of twelve electro-mechanical technicians.', opts: ['supervises','is supervising','supervise','supervised'], answer: 'A', exp: 'supervises يعبر عن المسؤولية الوظيفية الدائمة بالمضارع البسيط.' },
+      { id: 60, part: 2, unit: 2, skill: 'Vocabulary', type: 'MCQ', q: 'In the company organizational chart, the junior lab technicians report directly ______ the quality assurance director.', opts: ['at','to','with','for'], answer: 'B', exp: 'الفعل report يتبعه حرف الجر to بمعنى "يتبع إدارياً لـ".' },
+      { id: 61, part: 2, unit: 2, skill: 'Vocabulary', type: 'MCQ', q: 'Engineer Khalid is currently unavailable because he is on annual ______ until next Monday.', opts: ['duty','leave','shift','roster'], answer: 'B', exp: 'on annual leave تعني "في إجازة سنوية".' },
+      { id: 62, part: 2, unit: 2, skill: 'Vocabulary', type: 'MCQ', q: 'Technician Tariq is ______ tonight; he must monitor the steam boilers throughout the night shift.', opts: ['on leave','on duty','off duty','in vacation'], answer: 'B', exp: 'on duty تعني "على رأس العمل / في نوبة عمل".' },
+      { id: 63, part: 2, unit: 2, skill: 'Vocabulary', type: 'MCQ', q: "In formal technical correspondence, which closing formula is standard when starting with a recipient's name?", opts: ['Yours sincerely','Yours faithfully','Cheers','Best regard'], answer: 'A', exp: 'عند مخاطبة الشخص باسمه نختم بـ Yours sincerely، وبدون اسم بـ Yours faithfully.' },
+      { id: 64, part: 2, unit: 2, skill: 'Grammar', type: 'MCQ', q: 'Choose the sentence that is grammatically correct:', opts: ['The technician maintains the equipment daily.','The technician maintain the equipment daily.','The technician is maintain the equipment daily.','The technician maintaining the equipment daily.'], answer: 'A', exp: 'الفاعل المفرد يأخذ فعلاً مضافاً له s في المضارع البسيط (maintains).' },
+      { id: 65, part: 2, unit: 2, skill: 'Vocabulary', type: 'TF', q: 'Working the graveyard shift means working during normal daytime office hours.', opts: ['T','F'], answer: 'F', exp: 'خطأ؛ الوردية الليلية المتأخرة تكون من منتصف الليل حتى الصباح الباكر.' },
+      { id: 66, part: 2, unit: 2, skill: 'Vocabulary', type: 'TF', q: '"I look forward to hearing from you" is a standard professional closing remark in engineering emails.', opts: ['T','F'], answer: 'T', exp: 'صحيح؛ عبارة مهنية شائعة في ختام الرسائل الرسمية.' },
+
+      // Part 2 - Unit 4 (67-75)
+      { id: 67, part: 2, unit: 4, skill: 'Vocabulary', type: 'MCQ', q: 'In the bulk handling system, gravel is carried continuously upward along an inclined ______.', opts: ['chute','conveyor belt','scoop','nozzle'], answer: 'B', exp: 'conveyor belt هو السير الناقل للمواد باستمرار.' },
+      { id: 68, part: 2, unit: 4, skill: 'Vocabulary', type: 'MCQ', q: 'Excess packaging materials slide down a metal ______ directly into the sorting hopper.', opts: ['chute','weld','bolt','sensor'], answer: 'A', exp: 'chute هو المزراب أو المجرى المائل الذي تنزلق عليه المواد.' },
+      { id: 69, part: 2, unit: 4, skill: 'Grammar', type: 'MCQ', q: 'Two heavy steel plates ______ together with an electric arc welder yesterday afternoon.', opts: ['were welded','was welded','are welded','weld'], answer: 'A', exp: 'الفاعل جمع والزمن ماضٍ (yesterday): were welded.' },
+      { id: 70, part: 2, unit: 4, skill: 'Grammar', type: 'MCQ', q: 'Each support flange ______ tightly to the concrete floor with four anchor bolts.', opts: ['is bolted','are bolted','bolting','bolted of'], answer: 'A', exp: 'Each + مفرد يعامل معاملة المفرد في المبني للمجهول: is bolted.' },
+      { id: 71, part: 2, unit: 4, skill: 'Vocabulary', type: 'MCQ', q: 'The mechanical excavator uses a large curved ______ to dig foundation trenches.', opts: ['nozzle','scoop','chute','belt'], answer: 'B', exp: 'scoop هي المغرفة المستخدمة في الحفارات.' },
+      { id: 72, part: 2, unit: 4, skill: 'Grammar', type: 'MCQ', q: 'Which passive question form is grammatically correct?', opts: ['How is the oil filtered?','How the oil is filtered?','How does the oil filtered?','How is filtered the oil?'], answer: 'A', exp: 'ترتيب السؤال المجهول: أداة الاستفهام + be + الفاعل + التصريف الثالث.' },
+      { id: 73, part: 2, unit: 4, skill: 'Grammar', type: 'MCQ', q: 'Safety goggles are worn by chemical operators ______ protect their eyes from acid splashes.', opts: ['in order to','so that','for','because'], answer: 'A', exp: 'نستخدم in order to قبل المصدر الصريح protect.' },
+      { id: 74, part: 2, unit: 4, skill: 'Vocabulary', type: 'TF', q: 'Welding is a permanent joining process, whereas bolting allows parts to be disassembled later.', opts: ['T','F'], answer: 'T', exp: 'صحيح؛ اللحام وصل دائم، بينما البراغي تسمح بالفك لاحقاً.' },
+      { id: 75, part: 2, unit: 4, skill: 'Grammar', type: 'TF', q: 'In the passive sentence "Crude oil is refined into gasoline," the focus is on the action rather than the actor.', opts: ['T','F'], answer: 'T', exp: 'صحيح؛ المبني للمجهول يركز على العملية والمنتج بدلاً من الفاعل.' },
+
+      // Part 2 - Unit 5 (76-83)
+      { id: 76, part: 2, unit: 5, skill: 'Vocabulary', type: 'MCQ', q: 'A hand tool designed to tighten or loosen hexagonal nuts and bolts is called a ______.', opts: ['wrench','cylinder','pyrometer','nozzle'], answer: 'A', exp: 'wrench هو مفتاح الربط.' },
+      { id: 77, part: 2, unit: 5, skill: 'Vocabulary', type: 'MCQ', q: 'A completely round three-dimensional geometric body is known in engineering geometry as a ______.', opts: ['cone','sphere','cylinder','cube'], answer: 'B', exp: 'sphere هو المجسم الكروي ثلاثي الأبعاد.' },
+      { id: 78, part: 2, unit: 5, skill: 'Vocabulary', type: 'MCQ', q: 'A solid figure with a circular base that tapers uniformly to a sharp point at the top is a ______.', opts: ['cylinder','cone','sphere','triangle'], answer: 'B', exp: 'cone هو المخروط.' },
+      { id: 79, part: 2, unit: 5, skill: 'Vocabulary', type: 'MCQ', q: 'Hydraulic fluid is pumped into the piston ______ to generate linear driving force.', opts: ['cylinder','sphere','cone','wrench'], answer: 'A', exp: 'cylinder هي الأسطوانة التي يتحرك داخلها المكبس.' },
+      { id: 80, part: 2, unit: 5, skill: 'Vocabulary', type: 'MCQ', q: 'Form the agent noun from the verb "navigate": An aircraft ______ calculates navigation headings and fuel burn.', opts: ['navigation','navigator','navigatee','navigant'], answer: 'B', exp: 'اسم الفاعل من navigate هو navigator (ملّاح).' },
+      { id: 81, part: 2, unit: 5, skill: 'Grammar', type: 'MCQ', q: 'The lab technician tested the alloy sample ______ has the highest tensile strength.', opts: ['who','which','where','whose'], answer: 'B', exp: 'نستخدم which للعينة غير العاقلة.' },
+      { id: 82, part: 2, unit: 5, skill: 'Vocabulary', type: 'TF', q: 'Copper is a ductile metal which conducts electricity efficiently.', opts: ['T','F'], answer: 'T', exp: 'صحيح؛ النحاس معدن قابل للسحب وموصل ممتاز للكهرباء.' },
+      { id: 83, part: 2, unit: 5, skill: 'Vocabulary', type: 'TF', q: 'An adjustable wrench can fit various bolt head sizes because its jaw opening can be widened or narrowed.', opts: ['T','F'], answer: 'T', exp: 'صحيح؛ مفتاح الربط القابل للتعديل يلائم عدة مقاسات.' },
+
+      // Part 2 - Unit 6 (84-92)
+      { id: 84, part: 2, unit: 6, skill: 'Vocabulary', type: 'MCQ', q: 'Keep the warehouse ______ clear of pallets and boxes to ensure unimpeded forklift passage.', opts: ['aisle','gantry','underpass','slip road'], answer: 'A', exp: 'aisle هو ممر المستودع بين الأرفف.' },
+      { id: 85, part: 2, unit: 6, skill: 'Vocabulary', type: 'MCQ', q: 'The wooden platform used to store, stack, and move unitized cargo with a forklift is called a ______.', opts: ['ramp','pallet','strap','chute'], answer: 'B', exp: 'pallet هي الطبلية أو المنصة الخشبية لتحميل البضائع.' },
+      { id: 86, part: 2, unit: 6, skill: 'Vocabulary', type: 'MCQ', q: 'Secure the shipping cartons with high-tensile polyester ______ before moving the pallet.', opts: ['straps','aisles','slips','cones'], answer: 'A', exp: 'straps هي أحزمة التثبيت والربط.' },
+      { id: 87, part: 2, unit: 6, skill: 'Vocabulary', type: 'MCQ', q: 'Handle these laboratory glassware containers carefully because they are extremely ______.', opts: ['perishable','fragile','rigid','flammable'], answer: 'B', exp: 'fragile تعني هش / قابل للكسر بسهولة.' },
+      { id: 88, part: 2, unit: 6, skill: 'Vocabulary', type: 'MCQ', q: 'Fresh vaccines and milk products are ______ cargo that must be stored inside refrigerated units.', opts: ['perishable','fragile','combustible','inert'], answer: 'A', exp: 'perishable تعني قابل للتلف السريع.' },
+      { id: 89, part: 2, unit: 6, skill: 'Vocabulary', type: 'MCQ', q: 'To leave the motorway, take the upcoming ______ on your right.', opts: ['slip road','roundabout','gantry','flyover'], answer: 'A', exp: 'slip road هو طريق الخروج أو الدخول الفرعي للطريق السريع.' },
+      { id: 90, part: 2, unit: 6, skill: 'Vocabulary', type: 'MCQ', q: 'Highway electronic message signs are suspended above traffic lanes on an overhead steel ______.', opts: ['underpass','gantry','ramp','aisle'], answer: 'B', exp: 'gantry هو الجسر العلوي الحامل للوحات الإشارات فوق الطريق.' },
+      { id: 91, part: 2, unit: 6, skill: 'Grammar', type: 'MCQ', q: 'You ______ enter the chemical storage room without an organic vapor mask; it is strictly prohibited.', opts: ["don't have to",'must not',"shouldn't to",'might not'], answer: 'B', exp: 'للنهي القاطع والحظر نستخدم must not.' },
+      { id: 92, part: 2, unit: 6, skill: 'Grammar', type: 'TF', q: '"You don\'t have to calibrate the sensor today" means it is optional, whereas "You must not" implies prohibition.', opts: ['T','F'], answer: 'T', exp: "صحيح؛ don't have to = اختياري، must not = ممنوع." },
+
+      // Part 2 - Unit 7 (93-100)
+      { id: 93, part: 2, unit: 7, skill: 'Vocabulary', type: 'MCQ', q: 'The packaging box was completely ______ after a heavy shipping crate was accidentally placed on top of it.', opts: ['crushed','scratched','burnt','unfastened'], answer: 'A', exp: 'crushed تعني مهشم أو مسحوق تحت وطأة ثقل.' },
+      { id: 94, part: 2, unit: 7, skill: 'Vocabulary', type: 'MCQ', q: 'The metal car door was slightly ______ when the trolley struck it, leaving a sunken depression without breaking the paint.', opts: ['split','dented','cracked','twisted'], answer: 'B', exp: 'dented تعني منبعج للداخل بدون كسر.' },
+      { id: 95, part: 2, unit: 7, skill: 'Vocabulary', type: 'MCQ', q: 'Excessive torsional stress caused the drive shaft to become severely ______.', opts: ['twisted','split','dented','crushed'], answer: 'A', exp: 'twisted تعني ملتوٍ نتيجة عزم دوران زائد.' },
+      { id: 96, part: 2, unit: 7, skill: 'Vocabulary', type: 'MCQ', q: 'To protect the internal network from malicious cyber traffic, network administrators install a security ______.', opts: ['router','firewall','attachment','reboot'], answer: 'B', exp: 'firewall هو الجدار الناري لحماية الشبكة.' },
+      { id: 97, part: 2, unit: 7, skill: 'Vocabulary', type: 'MCQ', q: 'If the operating system stops responding, the technician must ______ the server by cycling the power switch.', opts: ['uncheck','reboot','attach','reject'], answer: 'B', exp: 'reboot تعني إعادة تشغيل النظام.' },
+      { id: 98, part: 2, unit: 7, skill: 'Vocabulary', type: 'MCQ', q: 'The customer requested a full monetary ______ because the replacement item was permanently out of stock.', opts: ['refund','replace','reject','repair'], answer: 'A', exp: 'refund تعني استرداد المبلغ المالي.' },
+      { id: 99, part: 2, unit: 7, skill: 'Grammar', type: 'MCQ', q: 'The technician was not present during the equipment failure; he ______ the critical warning alarm.', opts: ['must have missed','must miss','could missed','can miss'], answer: 'A', exp: 'للاستنتاج المؤكد في الماضي: modal + have + P.P.' },
+      { id: 100, part: 2, unit: 7, skill: 'Vocabulary', type: 'TF', q: 'In business and technical letters, the abbreviation "Enc." stands for enclosed documents.', opts: ['T','F'], answer: 'T', exp: 'صحيح؛ Enc. ترمز إلى المرفقات (Enclosed).' }
+    ];
+
+    const VOCAB_BANK = [
+      { unit: 1, term: 'Shut off', ar: 'يغلق / يقطع التدفق', ex: 'The technician must shut off the fuel line before servicing the engine.' },
+      { unit: 1, term: 'Turn on', ar: 'يشغل', ex: 'Turn on the cooling fan once the internal temperature exceeds 80°C.' },
+      { unit: 1, term: 'Switch off', ar: 'يفصل مفتاح الكهرباء', ex: 'Always switch off the main circuit breaker before touching live terminals.' },
+      { unit: 1, term: 'Break down', ar: 'يتعطل', ex: 'If hydraulic pressure drops suddenly, the production line will break down.' },
+      { unit: 1, term: 'Speed up', ar: 'يسرع', ex: 'The automated conveyor speeds up when additional crates arrive.' },
+      { unit: 1, term: 'By means of', ar: 'بواسطة / عن طريق', ex: 'The platform is elevated by means of a hydraulic ram.' },
+      { unit: 1, term: 'Thereby', ar: 'وبذلك / ومن ثم', ex: 'The primary gear rotates the pinion, thereby driving the pump.' },
+      { unit: 1, term: 'Pit stop', ar: 'وقفة صيانة سريعة', ex: 'The pit-stop crew replaced all four tyres in under two seconds.' },
+      { unit: 1, term: 'Calibrate', ar: 'يعاير', ex: 'Technicians calibrate the digital pressure transducer before every test.' },
+
+      { unit: 2, term: 'Supervise', ar: 'يشرف على', ex: 'The senior site engineer supervises civil foundation operations.' },
+      { unit: 2, term: 'Report to', ar: 'يتبع إدارياً لـ', ex: 'All junior technicians report to the plant superintendent.' },
+      { unit: 2, term: 'On duty', ar: 'على رأس العمل', ex: 'Engineer Ali is on duty tonight to monitor steam pressure.' },
+      { unit: 2, term: 'On leave', ar: 'في إجازة', ex: 'Fatima is on leave this week, so Omar is covering her inspections.' },
+      { unit: 2, term: 'Shift', ar: 'وردية عمل', ex: 'Technicians rotate between day shift and night shift.' },
+      { unit: 2, term: 'Maintain', ar: 'يصون / يحافظ على', ex: 'The service team maintains the diesel generators regularly.' },
+      { unit: 2, term: 'Roster', ar: 'جدول المناوبات', ex: 'Check the weekly duty roster to verify your schedule.' },
+      { unit: 2, term: 'Contractor', ar: 'مقاول', ex: 'The civil engineering contractor completed the road resurfacing.' },
+
+      { unit: 4, term: 'Conveyor belt', ar: 'سير ناقل', ex: 'Raw aggregate is moved on a rubber conveyor belt.' },
+      { unit: 4, term: 'Chute', ar: 'مزراب / مجرى انحدار', ex: 'Coal pieces slide down the inclined metal chute.' },
+      { unit: 4, term: 'Scoop', ar: 'مغرفة / مجرفة الحفر', ex: 'The backhoe excavator filled its scoop with loose earth.' },
+      { unit: 4, term: 'Bolt', ar: 'يثبت بمسامير / مسمار', ex: 'The motor casing is bolted securely onto the steel chassis.' },
+      { unit: 4, term: 'Weld', ar: 'يلحم معدنياً', ex: 'The two pipeline segments were welded together.' },
+      { unit: 4, term: 'Filter', ar: 'فلتر / يرشح', ex: 'Dual screens filter hydraulic oil to protect servo valves.' },
+      { unit: 4, term: 'Heat exchanger', ar: 'مبادل حراري', ex: 'The heat exchanger transfers heat from exhaust gases to water.' },
+      { unit: 4, term: 'In order to', ar: 'من أجل / لكي + مصدر', ex: 'Install relief vents in order to avoid over-pressurization.' },
+      { unit: 4, term: 'So that', ar: 'حتى / لكي + جملة', ex: 'The bypass duct was opened so that steam could vent safely.' },
+
+      { unit: 5, term: 'Wrench', ar: 'مفتاح ربط', ex: 'Use an open-ended wrench to tighten the nut.' },
+      { unit: 5, term: 'Sphere', ar: 'كرة', ex: 'Liquid propane is stored inside a reinforced steel sphere.' },
+      { unit: 5, term: 'Cone', ar: 'مخروط', ex: 'The exhaust nozzle is shaped like a truncated cone.' },
+      { unit: 5, term: 'Cylinder', ar: 'أسطوانة', ex: 'High-pressure gas is contained in a seamless cylinder.' },
+      { unit: 5, term: 'Sensor', ar: 'مستشعر', ex: 'An infrared sensor detects hot spots on the panel.' },
+      { unit: 5, term: 'Insulator', ar: 'مادة عازلة', ex: 'Ceramic is an excellent insulator on high-voltage lines.' },
+      { unit: 5, term: 'Conductor', ar: 'مادة موصلة', ex: 'Copper is a reliable conductor for heavy electric current.' },
+      { unit: 5, term: 'Condenser', ar: 'مكثف حراري', ex: 'The condenser cools steam back into liquid water.' },
+      { unit: 5, term: 'Alternator', ar: 'مولد تيار متردد', ex: 'The alternator recharges the battery during flight.' },
+      { unit: 5, term: 'Pyrometer', ar: 'مقياس درجات الحرارة العالية', ex: 'The furnace temperature was verified using a pyrometer.' },
+
+      { unit: 6, term: 'Aisle', ar: 'ممر المستودع', ex: 'Keep forks lowered while driving down the central aisle.' },
+      { unit: 6, term: 'Pallet', ar: 'طبلية تحميل', ex: 'Stacking too many cartons on one pallet can cause failure.' },
+      { unit: 6, term: 'Ramp', ar: 'منحدر تحميل', ex: 'Drive the pallet truck carefully up the loading ramp.' },
+      { unit: 6, term: 'Overload', ar: 'حمل زائد', ex: 'Never overload the crane hoist beyond five tons.' },
+      { unit: 6, term: 'Strap', ar: 'حزام ربط / يربط', ex: 'Secure each bundle of pipes with a heavy nylon strap.' },
+      { unit: 6, term: 'Fragile', ar: 'قابل للكسر / هش', ex: 'Affix a Fragile label on precision instrument boxes.' },
+      { unit: 6, term: 'Perishable', ar: 'قابل للتلف', ex: 'Perishable vaccines require cold chain logistics.' },
+      { unit: 6, term: 'Slip road', ar: 'طريق خروج أو دخول سريع', ex: 'Reduce speed before entering the exit slip road.' },
+      { unit: 6, term: 'Roundabout', ar: 'دوار مروري', ex: 'Give way to circulating vehicles at the roundabout.' },
+      { unit: 6, term: 'Flyover', ar: 'جسر علوي للطريق', ex: 'Crews are reinforcing the columns of the new flyover.' },
+      { unit: 6, term: 'Underpass', ar: 'نفق أرضي', ex: 'Heavy trucks cannot exceed the height of the underpass.' },
+      { unit: 6, term: 'Gantry', ar: 'هيكل إشارات علوي', ex: 'Variable speed displays are mounted across the gantry.' },
+      { unit: 6, term: 'Must not', ar: 'يُحظر بتاتاً', ex: 'Personnel must not operate machinery without eye protection.' },
+      { unit: 6, term: "Don't have to", ar: 'ليس ملزماً / اختياري', ex: "You don't have to calibrate the multimeter today." },
+
+      { unit: 7, term: 'Dented', ar: 'منبعج', ex: 'The external casing of the transformer was dented.' },
+      { unit: 7, term: 'Cracked', ar: 'مشروخ / متصدع', ex: 'The inspector rejected the insulator because it was cracked.' },
+      { unit: 7, term: 'Crushed', ar: 'مهشم / مسحوق', ex: 'The cardboard package was crushed under a heavy crate.' },
+      { unit: 7, term: 'Split', ar: 'مشقوق', ex: 'The rubber coolant hose split under excessive pressure.' },
+      { unit: 7, term: 'Twisted', ar: 'ملتوٍ', ex: 'Excessive torque left the driven axle permanently twisted.' },
+      { unit: 7, term: 'Firewall', ar: 'جدار ناري', ex: 'The firewall blocked unauthorized remote access attempts.' },
+      { unit: 7, term: 'Router', ar: 'موجه بيانات / راوتر', ex: 'The industrial router directs packets across the network.' },
+      { unit: 7, term: 'Reboot', ar: 'يعيد التشغيل', ex: 'When the terminal freezes, reboot the operating system.' },
+      { unit: 7, term: 'Uncheck', ar: 'يزيل علامة التحديد', ex: 'Uncheck the auto-update box before offline diagnostics.' },
+      { unit: 7, term: 'Attachment', ar: 'ملف مرفق', ex: 'Please review the certificates in the email attachment.' },
+      { unit: 7, term: 'Enc. (Enclosure)', ar: 'مرفقات الخطاب', ex: 'The letter bears the notation "Enc: 3 drawings."' },
+      { unit: 7, term: 'Refund', ar: 'استرداد نقدي', ex: 'The vendor processed a full refund for the defective batch.' },
+      { unit: 7, term: 'Replace', ar: 'يستبدل', ex: 'The technician will replace the worn pneumatic seal.' },
+      { unit: 7, term: 'Reject', ar: 'يرفض بالجودة', ex: 'Inspectors reject any component that fails the tolerance test.' }
+    ];
+
+    const state = {
       activeTab: 'grammar',
       grammarUnitFilter: 'ALL',
       partFilter: 'ALL',
@@ -543,78 +542,243 @@
       vocabSearch: ''
     };
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          answers: state.answers,
-          partFilter: state.partFilter,
-          unitFilter: state.unitFilter,
-          skillFilter: state.skillFilter,
-          typeFilter: state.typeFilter,
-          currentIndex: state.currentIndex
-        }));
-      } catch (_) {}
-    }
-
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object') {
-          state.answers = parsed.answers || {};
-          state.partFilter = parsed.partFilter || 'ALL';
-          state.unitFilter = parsed.unitFilter || 'ALL';
-          state.skillFilter = parsed.skillFilter || 'ALL';
-          state.typeFilter = parsed.typeFilter || 'ALL';
-          state.currentIndex = Number.isInteger(parsed.currentIndex) ? parsed.currentIndex : 0;
+          Object.assign(state, parsed);
         }
-      } catch (_) {}
+      } catch (e) {}
     }
 
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          activeTab: state.activeTab,
+          grammarUnitFilter: state.grammarUnitFilter,
+          partFilter: state.partFilter,
+          unitFilter: state.unitFilter,
+          skillFilter: state.skillFilter,
+          typeFilter: state.typeFilter,
+          currentIndex: state.currentIndex,
+          answers: state.answers
+        }));
+      } catch (e) {}
     }
 
     function getFilteredQuestions() {
       return QUESTIONS.filter((q) => {
-        if (state.partFilter !== 'ALL' && q.part !== Number(state.partFilter)) return false;
-        if (state.unitFilter !== 'ALL' && q.unit !== Number(state.unitFilter)) return false;
+        if (state.partFilter !== 'ALL' && String(q.part) !== state.partFilter) return false;
+        if (state.unitFilter !== 'ALL' && String(q.unit) !== state.unitFilter) return false;
         if (state.skillFilter !== 'ALL' && q.skill !== state.skillFilter) return false;
         if (state.typeFilter !== 'ALL' && q.type !== state.typeFilter) return false;
         if (state.reviewMistakesOnly) {
-          const userAns = state.answers[q.id];
-          if (!userAns || userAns === q.answer) return false;
+          const ans = state.answers[q.id];
+          if (!ans || ans === q.answer) return false;
         }
         return true;
       });
     }
 
-    function renderQuestionStrip(list) {
-      const strip = document.getElementById('questionStrip');
-      if (!list.length) {
-        strip.innerHTML = '';
-        return;
+    function switchTab(tab) {
+      state.activeTab = tab;
+      const gView = document.getElementById('grammarView');
+      const qView = document.getElementById('quizView');
+      const gBtn = document.getElementById('tabGrammarBtn');
+      const qBtn = document.getElementById('tabQuizBtn');
+
+      if (tab === 'grammar') {
+        gView.classList.remove('hidden');
+        qView.classList.add('hidden');
+        gBtn.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-sky-500 text-slate-950 shadow';
+        qBtn.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition text-slate-300 hover:bg-slate-800';
+        renderGrammar();
+      } else {
+        gView.classList.add('hidden');
+        qView.classList.remove('hidden');
+        qBtn.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-sky-500 text-slate-950 shadow';
+        gBtn.className = 'py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition text-slate-300 hover:bg-slate-800';
+        syncFilterUI();
+        renderQuestion();
       }
-      strip.innerHTML = list.map((q, idx) => {
-        const ans = state.answers[q.id];
-        let cls = 'bg-slate-900 border-slate-800 text-slate-400 hover:border-slate-600';
-        if (ans) {
-          cls = ans === q.answer
-            ? 'bg-emerald-950/80 border-emerald-500/60 text-emerald-300'
-            : 'bg-rose-950/80 border-rose-500/60 text-rose-300';
-        }
-        if (idx === state.currentIndex) {
-          cls += ' ring-2 ring-sky-400 text-white';
-        }
-        return `<button type="button" data-idx="${idx}" class="strip-btn shrink-0 w-9 h-8 rounded-lg border font-en text-xs font-bold transition ${cls}">${q.id}</button>`;
+      saveState();
+    }
+
+    function renderGrammar() {
+      const answeredTotal = QUESTIONS.filter((q) => Boolean(state.answers[q.id])).length;
+      document.getElementById('globalProgressBadge').textContent = `التقدم الكلي: ${answeredTotal} / ${QUESTIONS.length}`;
+
+      const tabsEl = document.getElementById('grammarUnitTabs');
+      const units = ['ALL', 1, 2, 4, 5, 6, 7];
+      tabsEl.innerHTML = units.map((u) => {
+        const active = String(state.grammarUnitFilter) === String(u);
+        return `<button type="button" data-gunit="${u}" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${active ? 'bg-sky-500 text-slate-950 border-sky-400' : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-slate-500'}">${u === 'ALL' ? 'كل الوحدات' : 'Unit ' + u}</button>`;
       }).join('');
 
-      strip.querySelectorAll('.strip-btn').forEach((btn) => {
+      tabsEl.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.grammarUnitFilter = btn.dataset.gunit;
+          saveState();
+          renderGrammar();
+        });
+      });
+
+      const list = GRAMMAR_RULES.filter((g) => state.grammarUnitFilter === 'ALL' || g.unit === Number(state.grammarUnitFilter));
+      const grid = document.getElementById('grammarCardsGrid');
+      grid.innerHTML = list.map((g) => {
+        const unitQs = QUESTIONS.filter((q) => q.unit === g.unit);
+        const answeredCount = unitQs.filter((q) => Boolean(state.answers[q.id])).length;
+        const correctCount = unitQs.filter((q) => state.answers[q.id] === q.answer).length;
+        const pct = unitQs.length ? Math.round((answeredCount / unitQs.length) * 100) : 0;
+        return `
+          <article class="bg-card border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2">
+                <h3 class="text-sm sm:text-base font-extrabold text-sky-300 font-en ltr-block">${g.title}</h3>
+                <span class="shrink-0 font-en text-[11px] font-bold px-2 py-0.5 rounded-lg bg-slate-900 border border-slate-700 text-emerald-300">${correctCount}/${unitQs.length}</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-l from-emerald-400 to-sky-400 transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+              <div class="space-y-2.5">
+                ${g.rules.map((r) => `
+                  <div class="bg-slate-950/70 border border-slate-800/80 rounded-xl p-3 space-y-1">
+                    <div class="text-xs font-bold text-amber-300 font-en ltr-block">${r.name}</div>
+                    <p class="text-xs text-slate-200 leading-relaxed">${r.rule}</p>
+                    <p class="ltr-block font-en text-xs text-emerald-300 bg-emerald-950/30 border border-emerald-500/20 rounded-lg px-2.5 py-1.5">${r.example}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <button type="button" data-practice-unit="${g.unit}" class="practice-unit-btn w-full py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-200 text-xs sm:text-sm font-bold transition">
+              تدرّب على أسئلة Unit ${g.unit} (${unitQs.length} سؤال) ←
+            </button>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.practice-unit-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.partFilter = 'ALL';
+          state.unitFilter = btn.dataset.practiceUnit;
+          state.skillFilter = 'ALL';
+          state.typeFilter = 'ALL';
+          state.reviewMistakesOnly = false;
+          state.currentIndex = 0;
+          switchTab('quiz');
+        });
+      });
+    }
+
+    function syncFilterUI() {
+      document.getElementById('partFilter').value = state.partFilter;
+      document.getElementById('unitFilter').value = state.unitFilter;
+      document.getElementById('skillFilter').value = state.skillFilter;
+      document.getElementById('typeFilter').value = state.typeFilter;
+      const mBtn = document.getElementById('mistakesToggleBtn');
+      if (state.reviewMistakesOnly) {
+        mBtn.className = 'col-span-2 sm:col-span-1 px-3 py-2 rounded-xl border border-rose-400 bg-rose-500/20 text-xs sm:text-sm font-bold text-rose-200 transition';
+      } else {
+        mBtn.className = 'col-span-2 sm:col-span-1 px-3 py-2 rounded-xl border border-slate-700 bg-slate-900 text-xs sm:text-sm font-bold text-slate-200 hover:border-rose-400 transition';
+      }
+    }
+
+    function renderQuestion() {
+      const list = getFilteredQuestions();
+      const total = list.length;
+      const answered = list.filter((q) => Boolean(state.answers[q.id])).length;
+      const correct = list.filter((q) => state.answers[q.id] === q.answer).length;
+      const wrong = answered - correct;
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statAnswered').textContent = answered;
+      document.getElementById('statCorrect').textContent = correct;
+      document.getElementById('statWrong').textContent = wrong;
+
+      const card = document.getElementById('questionCard');
+      const empty = document.getElementById('emptyState');
+
+      if (total === 0) {
+        card.classList.add('hidden');
+        empty.classList.remove('hidden');
+        document.getElementById('questionJumpGrid').innerHTML = '';
+        return;
+      }
+
+      card.classList.remove('hidden');
+      empty.classList.add('hidden');
+
+      if (state.currentIndex >= total) state.currentIndex = total - 1;
+      if (state.currentIndex < 0) state.currentIndex = 0;
+
+      const q = list[state.currentIndex];
+      const userAns = state.answers[q.id] || null;
+
+      document.getElementById('qNumberBadge').textContent = `Q${q.id}`;
+      document.getElementById('qUnitBadge').textContent = `Unit ${q.unit}`;
+      document.getElementById('qSkillBadge').textContent = q.skill;
+      document.getElementById('qTypeBadge').textContent = q.type === 'TF' ? 'True / False' : 'MCQ';
+      document.getElementById('qPositionText').textContent = `${state.currentIndex + 1} / ${total}`;
+      document.getElementById('qText').textContent = q.q;
+
+      const optsEl = document.getElementById('optionsContainer');
+      const letters = q.type === 'TF' ? ['T', 'F'] : ['A', 'B', 'C', 'D'];
+      optsEl.innerHTML = q.opts.map((optText, idx) => {
+        const key = letters[idx];
+        const displayLabel = q.type === 'TF' ? (key === 'T' ? 'True (صحيح)' : 'False (خطأ)') : optText;
+        let cls = 'bg-slate-900/90 border-slate-700 text-slate-100 hover:border-sky-400';
+        if (userAns) {
+          if (key === q.answer) {
+            cls = 'bg-emerald-500/20 border-emerald-400 text-emerald-200';
+          } else if (key === userAns && userAns !== q.answer) {
+            cls = 'bg-rose-500/20 border-rose-400 text-rose-200';
+          } else {
+            cls = 'bg-slate-950/60 border-slate-800 text-slate-500';
+          }
+        }
+        return `
+          <button type="button" data-key="${key}" ${userAns ? 'disabled' : ''} class="option-btn ltr-block font-en w-full flex items-center gap-3 px-4 py-3 rounded-xl border text-sm sm:text-base font-medium ${cls}">
+            <span class="shrink-0 w-8 h-8 rounded-lg bg-slate-950/70 border border-current/25 flex items-center justify-center font-bold text-xs">${key}</span>
+            <span>${displayLabel}</span>
+          </button>
+        `;
+      }).join('');
+
+      optsEl.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => selectAnswer(q, btn.dataset.key));
+      });
+
+      const expBox = document.getElementById('explanationBox');
+      const expHeader = document.getElementById('explanationHeader');
+      const expText = document.getElementById('explanationText');
+      if (userAns) {
+        expBox.classList.remove('hidden');
+        const isCorrect = userAns === q.answer;
+        expBox.className = `rounded-2xl p-4 border space-y-2 ${isCorrect ? 'bg-emerald-950/30 border-emerald-500/40' : 'bg-rose-950/30 border-rose-500/40'}`;
+        expHeader.className = `text-sm font-extrabold ${isCorrect ? 'text-emerald-300' : 'text-rose-300'}`;
+        expHeader.textContent = isCorrect ? `إجابة صحيحة! (${q.answer})` : `إجابة غير صحيحة — الإجابة الصحيحة هي: ${q.answer}`;
+        expText.textContent = q.exp;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      document.getElementById('prevBtn').disabled = state.currentIndex === 0;
+      document.getElementById('nextBtn').disabled = state.currentIndex === total - 1;
+
+      const jumpGrid = document.getElementById('questionJumpGrid');
+      jumpGrid.innerHTML = list.map((item, idx) => {
+        const a = state.answers[item.id];
+        let bg = 'bg-slate-800 text-slate-300 border-slate-700';
+        if (a) {
+          bg = a === item.answer ? 'bg-emerald-500/25 text-emerald-300 border-emerald-500/50' : 'bg-rose-500/25 text-rose-300 border-rose-500/50';
+        }
+        const ring = idx === state.currentIndex ? 'ring-2 ring-sky-400' : '';
+        return `<button type="button" data-idx="${idx}" class="h-7 rounded-md border text-[11px] font-en font-bold ${bg} ${ring}">${item.id}</button>`;
+      }).join('');
+
+      jumpGrid.querySelectorAll('button').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.currentIndex = Number(btn.dataset.idx);
           saveState();
@@ -623,249 +787,78 @@
       });
     }
 
-    function calculateScore() {
-      let correct = 0;
-      let answered = 0;
-      for (const q of QUESTIONS) {
-        if (state.answers[q.id]) {
-          answered++;
-          if (state.answers[q.id] === q.answer) correct++;
-        }
-      }
-      return { correct, answered };
-    }
-
-    function updateHeader() {
-      const { correct, answered } = calculateScore();
-      document.getElementById('headerScore').textContent = `${correct} / ${answered}`;
-      const pct = Math.round((answered / QUESTIONS.length) * 100);
-      document.getElementById('progressBar').style.width = `${pct}%`;
-    }
-
-    function renderQuestion() {
-      const list = getFilteredQuestions();
-      const quizSection = document.getElementById('quizSection');
-      const summarySection = document.getElementById('summarySection');
-      summarySection.classList.add('hidden');
-      quizSection.classList.remove('hidden');
-
-      if (list.length === 0) {
-        document.getElementById('questionText').textContent = 'No questions match the selected filters.';
-        document.getElementById('optionsContainer').innerHTML = '';
-        document.getElementById('feedbackBox').classList.add('hidden');
-        document.getElementById('questionCounter').textContent = '0 / 0';
-        showToast('لا توجد أسئلة مطابقة للفلتر الحالي');
-        return;
-      }
-
-      if (state.currentIndex >= list.length) state.currentIndex = 0;
-      if (state.currentIndex < 0) state.currentIndex = list.length - 1;
-
-      const q = list[state.currentIndex];
-      const userAns = state.answers[q.id] || null;
-      const isAnswered = userAns !== null;
-
-      document.getElementById('unitBadge').textContent = `Unit ${q.unit} · Part ${q.part}`;
-      document.getElementById('typeBadge').textContent = q.type === 'MCQ' ? 'MCQ (A/B/C/D)' : 'True / False';
-      document.getElementById('skillBadge').textContent = `${q.skill} · ${q.tag}`;
-      document.getElementById('questionCounter').textContent = `Question ${state.currentIndex + 1} / ${list.length} (ID #${q.id})`;
-      document.getElementById('questionText').textContent = q.q;
-
-      const optionsContainer = document.getElementById('optionsContainer');
-      optionsContainer.innerHTML = '';
-
-      const keys = Object.keys(q.options);
-      keys.forEach((key, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.dataset.key = key;
-
-        let styleClass = 'bg-slate-900/90 hover:bg-slate-800 border-slate-700 text-slate-100';
-        if (isAnswered) {
-          if (key === q.answer) {
-            styleClass = 'bg-emerald-950/80 border-emerald-400 text-emerald-200 ring-1 ring-emerald-400/50';
-          } else if (key === userAns && key !== q.answer) {
-            styleClass = 'bg-rose-950/80 border-rose-400 text-rose-200 ring-1 ring-rose-400/50';
-          } else {
-            styleClass = 'bg-slate-900/50 border-slate-800 text-slate-500';
-          }
-        }
-
-        btn.className = `w-full text-left p-4 rounded-2xl border transition flex items-center justify-between gap-3 ${styleClass}`;
-        btn.innerHTML = `
-          <div class="flex items-center gap-3">
-            <span class="w-8 h-8 rounded-lg bg-slate-950 border border-slate-700 flex items-center justify-center font-en font-bold text-xs text-sky-300">${key}</span>
-            <span class="font-en text-sm sm:text-base font-medium">${q.options[key]}</span>
-          </div>
-          <span class="font-en text-[11px] text-slate-400">${idx + 1}</span>
-        `;
-
-        btn.addEventListener('click', () => selectAnswer(q, key));
-        optionsContainer.appendChild(btn);
-      });
-
-      const feedbackBox = document.getElementById('feedbackBox');
-      if (isAnswered) {
-        const isCorrect = userAns === q.answer;
-        feedbackBox.classList.remove('hidden');
-        feedbackBox.className = `rounded-2xl border p-4 sm:p-5 space-y-3 fade-in ${
-          isCorrect
-            ? 'bg-emerald-950/40 border-emerald-500/40'
-            : 'bg-rose-950/40 border-rose-500/40'
-        }`;
-        document.getElementById('feedbackStatus').textContent = isCorrect ? 'إجابة صحيحة! أحسنت' : 'إجابة غير صحيحة';
-        document.getElementById('feedbackStatus').className = `font-bold text-sm sm:text-base ${
-          isCorrect ? 'text-emerald-300' : 'text-rose-300'
-        }`;
-        document.getElementById('feedbackCorrectKey').textContent = `Correct: ${q.answer}`;
-        document.getElementById('feedbackExplanation').textContent = q.explanation;
-
-        const vocabBox = document.getElementById('vocabExampleBox');
-        if (q.vocabExample) {
-          vocabBox.classList.remove('hidden');
-          document.getElementById('vocabExampleEn').textContent = q.vocabExample.en;
-          document.getElementById('vocabExampleAr').textContent = q.vocabExample.ar;
-        } else {
-          vocabBox.classList.add('hidden');
-        }
-      } else {
-        feedbackBox.classList.add('hidden');
-      }
-
-      document.getElementById('prevBtn').disabled = state.currentIndex === 0;
-      renderQuestionStrip(list);
-      updateHeader();
-    }
-
     function selectAnswer(q, key) {
+      if (state.answers[q.id]) return;
       state.answers[q.id] = key;
       saveState();
       renderQuestion();
     }
 
-    function showSummary() {
-      document.getElementById('quizSection').classList.add('hidden');
-      document.getElementById('summarySection').classList.remove('hidden');
-
-      const { correct } = calculateScore();
-      const pct = Math.round((correct / QUESTIONS.length) * 100);
-      document.getElementById('finalScoreText').textContent = `${correct} / ${QUESTIONS.length}`;
-      document.getElementById('finalPercentText').textContent = `${pct}%`;
-
-      // Unit breakdown
-      const units = [1, 2, 4, 5, 6, 7];
-      const unitEl = document.getElementById('unitBreakdown');
-      unitEl.innerHTML = units.map((u) => {
-        const qs = QUESTIONS.filter((q) => q.unit === u);
-        const c = qs.filter((q) => state.answers[q.id] === q.answer).length;
-        return `<div class="flex items-center justify-between bg-slate-900/70 px-3 py-2 rounded-xl border border-slate-800">
-          <span class="font-en font-semibold text-slate-200">Unit ${u}</span>
-          <span class="font-en font-bold text-emerald-400">${c} / ${qs.length}</span>
-        </div>`;
-      }).join('');
-
-      // Skill breakdown
-      const skills = ['Vocabulary', 'Grammar'];
-      const skillEl = document.getElementById('skillBreakdown');
-      skillEl.innerHTML = skills.map((s) => {
-        const qs = QUESTIONS.filter((q) => q.skill === s);
-        const c = qs.filter((q) => state.answers[q.id] === q.answer).length;
-        return `<div class="flex items-center justify-between bg-slate-900/70 px-3 py-2 rounded-xl border border-slate-800">
-          <span class="font-en font-semibold text-slate-200">${s}</span>
-          <span class="font-en font-bold text-sky-400">${c} / ${qs.length}</span>
-        </div>`;
-      }).join('');
-    }
-
     function renderVocabModal() {
-      const units = ['ALL', 1, 2, 4, 5, 6, 7];
       const tabsEl = document.getElementById('vocabUnitTabs');
+      const units = ['ALL', 1, 2, 4, 5, 6, 7];
       tabsEl.innerHTML = units.map((u) => {
         const active = String(state.vocabUnit) === String(u);
-        const cls = active
-          ? 'bg-sky-500/20 border-sky-400 text-sky-200'
-          : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500';
-        return `<button type="button" data-vunit="${u}" class="vunit-btn px-2.5 py-1.5 rounded-xl border font-en text-xs font-bold transition ${cls}">${u === 'ALL' ? 'All' : 'U' + u}</button>`;
+        return `<button type="button" data-vunit="${u}" class="px-2.5 py-1 rounded-lg text-xs font-bold border transition ${active ? 'bg-emerald-500 text-slate-950 border-emerald-400' : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-slate-500'}">${u === 'ALL' ? 'الكل' : 'Unit ' + u}</button>`;
       }).join('');
 
-      tabsEl.querySelectorAll('.vunit-btn').forEach((btn) => {
+      tabsEl.querySelectorAll('button').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.vocabUnit = btn.dataset.vunit;
           renderVocabModal();
         });
       });
 
-      const termQuery = (state.vocabSearch || '').trim().toLowerCase();
-      const filtered = VOCAB_BANK.filter((item) => {
-        if (state.vocabUnit !== 'ALL' && item.unit !== Number(state.vocabUnit)) return false;
-        if (!termQuery) return true;
-        return item.term.toLowerCase().includes(termQuery)
-          || item.meaningAr.toLowerCase().includes(termQuery)
-          || item.en.toLowerCase().includes(termQuery)
-          || item.ar.toLowerCase().includes(termQuery);
+      const q = state.vocabSearch.trim().toLowerCase();
+      const filtered = VOCAB_BANK.filter((v) => {
+        if (state.vocabUnit !== 'ALL' && String(v.unit) !== String(state.vocabUnit)) return false;
+        if (!q) return true;
+        return v.term.toLowerCase().includes(q) || v.ar.includes(q) || v.ex.toLowerCase().includes(q);
       });
 
-      const listEl = document.getElementById('vocabModalList');
-      listEl.innerHTML = filtered.length ? filtered.map((item) => `
-        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 space-y-1.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-en text-xs font-bold text-sky-300">Unit ${item.unit} · ${item.term}</span>
-            <span class="text-xs text-amber-300 font-semibold">${item.meaningAr}</span>
+      const listEl = document.getElementById('vocabList');
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<p class="col-span-full text-center text-sm text-slate-400 py-6">لا توجد نتائج مطابقة للبحث.</p>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((v) => `
+        <div class="bg-slate-950/75 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-en font-bold text-emerald-300 text-sm ltr-block">${v.term}</span>
+            <span class="font-en text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-300">Unit ${v.unit}</span>
           </div>
-          <p class="ltr-block font-en text-sm text-white font-medium">${item.en}</p>
-          <p class="text-xs text-slate-400">${item.ar}</p>
+          <div class="text-xs font-bold text-slate-200">${v.ar}</div>
+          <div class="ltr-block font-en text-xs text-slate-400 leading-relaxed">${v.ex}</div>
         </div>
-      `).join('') : '<p class="text-center text-sm text-slate-400 py-6">لا توجد نتائج مطابقة للبحث.</p>';
+      `).join('');
     }
 
     // Event Listeners
-    document.querySelectorAll('.part-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.partFilter = btn.dataset.part;
-        state.reviewMistakesOnly = false;
-        state.currentIndex = 0;
-        syncFilterButtons();
-        saveState();
-        renderQuestion();
-      });
-    });
+    document.getElementById('tabGrammarBtn').addEventListener('click', () => switchTab('grammar'));
+    document.getElementById('tabQuizBtn').addEventListener('click', () => switchTab('quiz'));
 
-    document.querySelectorAll('.unit-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.unitFilter = btn.dataset.unit;
-        state.reviewMistakesOnly = false;
-        state.currentIndex = 0;
-        syncFilterButtons();
-        saveState();
-        renderQuestion();
-      });
-    });
-
-    function syncFilterButtons() {
-      document.querySelectorAll('.part-btn').forEach((b) => {
-        const active = b.dataset.part === String(state.partFilter);
-        b.className = active
-          ? 'part-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-indigo-500/20 border-indigo-400 text-indigo-200'
-          : 'part-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700';
-      });
-      document.querySelectorAll('.unit-btn').forEach((b) => {
-        const active = b.dataset.unit === String(state.unitFilter);
-        b.className = active
-          ? 'unit-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-sky-500/20 border-sky-400 text-sky-200'
-          : 'unit-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700';
-      });
-      const mBtn = document.getElementById('mistakesToggleBtn');
-      mBtn.className = state.reviewMistakesOnly
-        ? 'px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-amber-500/25 border-amber-400 text-amber-200'
-        : 'px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-slate-900 border-slate-700 text-amber-300 hover:border-amber-400/50';
-      document.getElementById('skillFilter').value = state.skillFilter;
-      document.getElementById('typeFilter').value = state.typeFilter;
-    }
-
-    document.getElementById('mistakesToggleBtn').addEventListener('click', () => {
-      state.reviewMistakesOnly = !state.reviewMistakesOnly;
+    document.getElementById('partFilter').addEventListener('change', (e) => {
+      state.partFilter = e.target.value;
+      state.reviewMistakesOnly = false;
       state.currentIndex = 0;
-      syncFilterButtons();
+      saveState();
+      renderQuestion();
+    });
+
+    document.getElementById('unitFilter').addEventListener('change', (e) => {
+      state.unitFilter = e.target.value;
+      state.reviewMistakesOnly = false;
+      state.currentIndex = 0;
+      saveState();
+      renderQuestion();
+    });
+
+    document.getElementById('skillFilter').addEventListener('change', (e) => {
+      state.skillFilter = e.target.value;
+      state.reviewMistakesOnly = false;
+      state.currentIndex = 0;
+      saveState();
       renderQuestion();
     });
 
@@ -873,178 +866,112 @@
       state.typeFilter = e.target.value;
       state.reviewMistakesOnly = false;
       state.currentIndex = 0;
+      saveState();
+      renderQuestion();
+    });
+
+    document.getElementById('mistakesToggleBtn').addEventListener('click', () => {
+      state.reviewMistakesOnly = !state.reviewMistakesOnly;
+      state.currentIndex = 0;
+      syncFilterUI();
+      renderQuestion();
+    });
+
+    document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+      state.partFilter = 'ALL';
+      state.unitFilter = 'ALL';
+      state.skillFilter = 'ALL';
+      state.typeFilter = 'ALL';
+      state.reviewMistakesOnly = false;
+      state.currentIndex = 0;
+      syncFilterUI();
+      saveState();
       renderQuestion();
     });
 
     document.getElementById('prevBtn').addEventListener('click', () => {
-      state.currentIndex--;
-      renderQuestion();
-    });
-
-    document.getElementById('nextBtn').addEventListener('click', () => {
-      const list = getFilteredQuestions();
-      if (state.currentIndex < list.length - 1) {
-        state.currentIndex++;
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        saveState();
         renderQuestion();
-      } else {
-        showSummary();
       }
     });
 
-    document.getElementById('finishBtn').addEventListener('click', showSummary);
-    document.getElementById('backToQuizBtn').addEventListener('click', renderQuestion);
-
-    document.getElementById('reviewMistakesBtn').addEventListener('click', () => {
-      state.reviewMistakesOnly = true;
-      state.currentIndex = 0;
-      renderQuestion();
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      const total = getFilteredQuestions().length;
+      if (state.currentIndex < total - 1) {
+        state.currentIndex++;
+        saveState();
+        renderQuestion();
+      }
     });
 
-    function resetQuiz() {
-      state.answers = {};
-      state.currentIndex = 0;
-      state.reviewMistakesOnly = false;
-      saveState();
-      syncFilterButtons();
-      renderQuestion();
-      showToast('تمت إعادة تعيين الاختبار');
-    }
-
-    document.getElementById('resetBtn').addEventListener('click', resetQuiz);
-    document.getElementById('restartSummaryBtn').addEventListener('click', resetQuiz);
-
-    document.getElementById('vocabSearchInput').addEventListener('input', (e) => {
-      state.vocabSearch = e.target.value;
+    // Vocab Modal
+    document.getElementById('openVocabBtn').addEventListener('click', () => {
+      document.getElementById('vocabModal').classList.remove('hidden');
       renderVocabModal();
     });
     document.getElementById('closeVocabBtn').addEventListener('click', () => {
       document.getElementById('vocabModal').classList.add('hidden');
     });
-
-    // Study-First Mode Switching & Grammar Cards
-    function switchMode(mode) {
-      state.activeTab = mode;
-      const isGrammar = mode === 'grammar';
-      document.getElementById('grammarSection').classList.toggle('hidden', !isGrammar);
-      document.getElementById('practiceWrapper').classList.toggle('hidden', isGrammar);
-
-      const gBtn = document.getElementById('tabGrammarBtn');
-      const qBtn = document.getElementById('tabQuizBtn');
-      gBtn.className = isGrammar
-        ? 'mode-tab py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-sky-500 text-slate-950 shadow-lg shadow-sky-500/20'
-        : 'mode-tab py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 text-slate-300 hover:bg-slate-800/70';
-      qBtn.className = !isGrammar
-        ? 'mode-tab py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-sky-500 text-slate-950 shadow-lg shadow-sky-500/20'
-        : 'mode-tab py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 text-slate-300 hover:bg-slate-800/70';
-
-      if (!isGrammar) renderQuestion();
-    }
-
-    function renderGrammarSection() {
-      const units = ['ALL', 1, 2, 4, 5, 6, 7];
-      const tabsEl = document.getElementById('grammarUnitTabs');
-      tabsEl.innerHTML = units.map((u) => {
-        const active = String(state.grammarUnitFilter) === String(u);
-        const cls = active
-          ? 'bg-sky-500/20 border-sky-400 text-sky-200'
-          : 'bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-600';
-        return `<button type="button" data-gunit="${u}" class="gunit-btn px-3 py-1.5 rounded-xl border text-xs font-bold transition ${cls}">${u === 'ALL' ? 'كل الوحدات' : 'Unit ' + u}</button>`;
-      }).join('');
-
-      tabsEl.querySelectorAll('.gunit-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.grammarUnitFilter = btn.dataset.gunit;
-          renderGrammarSection();
-        });
-      });
-
-      const list = GRAMMAR_RULES.filter((g) => state.grammarUnitFilter === 'ALL' || g.unit === Number(state.grammarUnitFilter));
-      const grid = document.getElementById('grammarCardsGrid');
-      grid.innerHTML = list.map((g) => `
-        <article class="bg-card border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between gap-4">
-          <div class="space-y-3">
-            <h3 class="text-sm sm:text-base font-extrabold text-sky-300 border-b border-slate-800 pb-2 font-en ltr-block">${g.title}</h3>
-            <div class="space-y-2.5">
-              ${g.rules.map((r) => `
-                <div class="bg-slate-950/70 border border-slate-800/80 rounded-xl p-3 space-y-1">
-                  <div class="text-xs font-bold text-amber-300 font-en ltr-block">${r.name}</div>
-                  <p class="text-xs text-slate-200 leading-relaxed">${r.rule}</p>
-                  <p class="ltr-block font-en text-xs text-emerald-300 bg-emerald-950/30 border border-emerald-500/20 rounded-lg px-2.5 py-1.5">${r.example}</p>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-          <button type="button" data-practice-unit="${g.unit}" class="practice-unit-btn w-full py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-200 text-xs sm:text-sm font-bold transition">
-            تدرّب على أسئلة Unit ${g.unit} ←
-          </button>
-        </article>
-      `).join('');
-
-      grid.querySelectorAll('.practice-unit-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.unitFilter = btn.dataset.practiceUnit;
-          state.partFilter = 'ALL';
-          state.skillFilter = 'ALL';
-          state.typeFilter = 'ALL';
-          state.reviewMistakesOnly = false;
-          state.currentIndex = 0;
-          syncFilterButtons();
-          saveState();
-          switchMode('quiz');
-        });
-      });
-    }
-
-    document.getElementById('tabGrammarBtn').addEventListener('click', () => switchMode('grammar'));
-    document.getElementById('tabQuizBtn').addEventListener('click', () => switchMode('quiz'));
-    document.getElementById('startAllQuizBtn').addEventListener('click', () => {
-      state.unitFilter = 'ALL';
-      state.partFilter = 'ALL';
-      state.currentIndex = 0;
-      syncFilterButtons();
-      switchMode('quiz');
+    document.getElementById('vocabModal').addEventListener('click', (e) => {
+      if (e.target.id === 'vocabModal') {
+        document.getElementById('vocabModal').classList.add('hidden');
+      }
+    });
+    document.getElementById('vocabSearchInput').addEventListener('input', (e) => {
+      state.vocabSearch = e.target.value;
+      renderVocabModal();
     });
 
-    // Keyboard navigation & selection
+    // Reset Progress Modal
+    document.getElementById('resetProgressBtn').addEventListener('click', () => {
+      document.getElementById('confirmResetModal').classList.remove('hidden');
+    });
+    document.getElementById('cancelResetBtn').addEventListener('click', () => {
+      document.getElementById('confirmResetModal').classList.add('hidden');
+    });
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      state.answers = {};
+      state.currentIndex = 0;
+      state.reviewMistakesOnly = false;
+      document.getElementById('confirmResetModal').classList.add('hidden');
+      saveState();
+      if (state.activeTab === 'grammar') renderGrammar();
+      else { syncFilterUI(); renderQuestion(); }
+    });
+
+    // Keyboard shortcuts
     document.addEventListener('keydown', (e) => {
-      if (!document.getElementById('vocabModal').classList.contains('hidden')) {
-        if (e.key === 'Escape') document.getElementById('vocabModal').classList.add('hidden');
+      if (e.key === 'Escape') {
+        document.getElementById('vocabModal').classList.add('hidden');
+        document.getElementById('confirmResetModal').classList.add('hidden');
         return;
       }
+      if (!document.getElementById('vocabModal').classList.contains('hidden')) return;
       if (state.activeTab !== 'quiz') return;
-      if (!document.getElementById('summarySection').classList.contains('hidden')) return;
 
       const list = getFilteredQuestions();
       if (!list.length) return;
       const q = list[state.currentIndex];
+      const keyUpper = e.key.toUpperCase();
 
-      if (e.key === 'ArrowLeft') {
-        if (state.currentIndex > 0) {
-          state.currentIndex--;
-          renderQuestion();
-        }
-      } else if (e.key === 'ArrowRight') {
-        if (state.currentIndex < list.length - 1) {
-          state.currentIndex++;
-          renderQuestion();
-        }
-      } else {
-        const k = e.key.toUpperCase();
-        if (q.type === 'MCQ') {
-          const map = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', 'A': 'A', 'B': 'B', 'C': 'C', 'D': 'D' };
-          if (map[k]) selectAnswer(q, map[k]);
-        } else if (q.type === 'TF') {
-          const map = { '1': 'T', '2': 'F', 'T': 'T', 'F': 'F', 'A': 'T', 'B': 'F' };
-          if (map[k]) selectAnswer(q, map[k]);
-        }
+      if (e.key === 'ArrowRight') {
+        if (state.currentIndex > 0) { state.currentIndex--; saveState(); renderQuestion(); }
+      } else if (e.key === 'ArrowLeft') {
+        if (state.currentIndex < list.length - 1) { state.currentIndex++; saveState(); renderQuestion(); }
+      } else if (q.type === 'MCQ') {
+        const map = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', 'A': 'A', 'B': 'B', 'C': 'C', 'D': 'D' };
+        if (map[keyUpper]) selectAnswer(q, map[keyUpper]);
+      } else if (q.type === 'TF') {
+        if (keyUpper === 'T' || e.key === '1') selectAnswer(q, 'T');
+        if (keyUpper === 'F' || e.key === '2') selectAnswer(q, 'F');
       }
     });
 
-    // Initial Render
+    // Init
     loadState();
-    syncFilterButtons();
-    renderGrammarSection();
-    switchMode('grammar');
+    switchTab(state.activeTab === 'quiz' ? 'quiz' : 'grammar');
   </script>
 </body>
 </html>
