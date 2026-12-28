@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار Technical English 2 التفاعلي (50 سؤالاً)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'sans-serif'],
+            en: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            surface: '#0b1120',
+            card: '#111827',
+            cardHover: '#1a2438',
+            accent: '#38bdf8',
+            accent2: '#818cf8',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.08), transparent 40%),
+                  radial-gradient(circle at bottom left, rgba(129, 140, 248, 0.08), transparent 40%),
+                  #0b1120;
+      min-height: 100vh;
+    }
+    .ltr-block {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+  </style>
+</head>
+<body class="text-slate-100 font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200">
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-slate-950/80 border-b border-slate-800/80">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center font-en font-bold text-white shadow-lg shadow-sky-500/20">
+          TE2
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-white leading-tight">اختبار Technical English 2 التفاعلي</h1>
+          <p class="text-xs text-slate-400">الوحدات: 1، 2، 4، 5، 6، 7 · 50 سؤالاً (MCQ &amp; True/False)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl px-3 py-1.5 text-xs sm:text-sm flex items-center gap-2">
+          <span class="text-slate-400">النتيجة:</span>
+          <span id="headerScore" class="font-en font-bold text-emerald-400">0 / 0</span>
+        </div>
+        <button
+          id="openVocabBtn"
+          type="button"
+          class="bg-slate-900 hover:bg-slate-800 border border-sky-500/30 text-sky-300 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5"
+        >
+          <span>أمثلة الفوكاب (6)</span>
+        </button>
+        <button
+          id="resetBtn"
+          type="button"
+          class="bg-slate-900 hover:bg-rose-950/60 border border-slate-800 hover:border-rose-500/40 text-slate-300 hover:text-rose-200 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold transition"
+        >
+          إعادة
+        </button>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="w-full h-1.5 bg-slate-900">
+      <div id="progressBar" class="h-full bg-gradient-to-l from-sky-400 to-indigo-500 transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-4 py-6 space-y-5">
+    <!-- Filters Bar -->
+    <section class="bg-card/90 border border-slate-800/90 rounded-2xl p-4 shadow-xl">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <!-- Unit Filter -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs text-slate-400 ml-1 font-semibold">الوحدة:</span>
+          <button data-unit="ALL" class="unit-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-sky-500/20 border-sky-400 text-sky-200">الكل (50)</button>
+          <button data-unit="1" class="unit-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700">Unit 1</button>
+          <button data-unit="2" class="unit-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700">Unit 2</button>
+          <button data-unit="4" class="unit-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700">Unit 4</button>
+          <button data-unit="5" class="unit-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700">Unit 5</button>
+          <button data-unit="6" class="unit-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700">Unit 6</button>
+          <button data-unit="7" class="unit-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700">Unit 7</button>
+        </div>
+
+        <!-- Skill & Type Filter -->
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="skillFilter" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-200 focus:outline-none focus:border-sky-400">
+            <option value="ALL">المهارة: الكل</option>
+            <option value="Vocabulary">Vocabulary (مفردات)</option>
+            <option value="Grammar">Grammar (قواعد)</option>
+          </select>
+          <select id="typeFilter" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-200 focus:outline-none focus:border-sky-400">
+            <option value="ALL">النوع: الكل</option>
+            <option value="MCQ">اختيار من متعدد (A/B/C/D)</option>
+            <option value="TF">صح وخطأ (T/F)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiz Card Container -->
+    <section id="quizSection" class="fade-in">
+      <div class="bg-card border border-slate-800 rounded-3xl p-5 sm:p-8 shadow-2xl space-y-6">
+        <!-- Badges & Counter -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="unitBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30 font-en">Unit 1</span>
+            <span id="typeBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 font-en">MCQ</span>
+            <span id="skillBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 font-en">Vocabulary</span>
+          </div>
+          <div id="questionCounter" class="text-xs sm:text-sm font-semibold text-slate-400 font-en">Question 1 / 50</div>
+        </div>
+
+        <!-- Question Text (LTR) -->
+        <div class="ltr-block bg-slate-950/70 border border-slate-800/90 rounded-2xl p-5 sm:p-6">
+          <p id="questionText" class="font-en text-lg sm:text-xl font-semibold text-white leading-relaxed"></p>
+        </div>
+
+        <!-- Options Container (LTR) -->
+        <div id="optionsContainer" class="ltr-block grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <!-- Immediate Feedback Box -->
+        <div id="feedbackBox" class="hidden rounded-2xl border p-4 sm:p-5 space-y-3 transition-all">
+          <div class="flex items-center justify-between gap-2">
+            <div id="feedbackStatus" class="font-bold text-sm sm:text-base"></div>
+            <span id="feedbackCorrectKey" class="font-en text-xs px-2.5 py-1 rounded-lg bg-slate-900/80 border border-slate-700 text-slate-200"></span>
+          </div>
+          <p id="feedbackExplanation" class="text-sm text-slate-200 leading-relaxed"></p>
+          <div id="vocabExampleBox" class="hidden bg-slate-950/70 border border-sky-500/25 rounded-xl p-3.5 space-y-1">
+            <div class="text-xs font-bold text-sky-300">مثال تطبيقي على المفردة:</div>
+            <div id="vocabExampleEn" class="ltr-block font-en text-sm text-white font-medium"></div>
+            <div id="vocabExampleAr" class="text-xs text-slate-300"></div>
+          </div>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button id="prevBtn" type="button" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-sm font-bold text-slate-200 transition disabled:opacity-40">
+              ← السابق
+            </button>
+            <button id="nextBtn" type="button" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-extrabold transition shadow-lg shadow-sky-500/20">
+              التالي →
+            </button>
+          </div>
+
+          <button id="finishBtn" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 text-sm font-bold transition">
+            عرض النتيجة النهائية
+          </button>
+        </div>
+
+        <!-- Keyboard Shortcut Hint -->
+        <div class="text-[11px] sm:text-xs text-slate-400 flex flex-wrap items-center justify-between gap-2 pt-1">
+          <span>اختصارات الكيبورد: <strong class="text-slate-200 font-en">A/B/C/D</strong> أو <strong class="text-slate-200 font-en">1–4</strong> للاختيار · <strong class="text-slate-200 font-en">T/F</strong> للصح والخطأ</span>
+          <span class="font-en">← / → Navigation</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- End Screen (Hidden initially) -->
+    <section id="summarySection" class="hidden fade-in space-y-5">
+      <div class="bg-card border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+          <div>
+            <h2 class="text-2xl font-extrabold text-white">ملخص الأداء والنتيجة النهائية</h2>
+            <p class="text-sm text-slate-400 mt-1">تحليل تفصيلي حسب الوحدات والمهارات (Vocabulary &amp; Grammar)</p>
+          </div>
+          <div class="text-center bg-slate-950 border border-slate-800 rounded-2xl px-6 py-3">
+            <div id="finalScoreText" class="font-en text-3xl font-extrabold text-emerald-400">0 / 50</div>
+            <div id="finalPercentText" class="text-xs text-slate-400 mt-0.5">0%</div>
+          </div>
+        </div>
+
+        <!-- Breakdown Grids -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-3">
+            <h3 class="text-sm font-bold text-sky-300">النتيجة حسب الوحدة (Units)</h3>
+            <div id="unitBreakdown" class="space-y-2 text-sm"></div>
+          </div>
+          <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-3">
+            <h3 class="text-sm font-bold text-indigo-300">النتيجة حسب المهارة (Skills)</h3>
+            <div id="skillBreakdown" class="space-y-2 text-sm"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button id="reviewMistakesBtn" type="button" class="px-5 py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 font-bold text-sm transition">
+            مراجعة الأخطاء فقط
+          </button>
+          <button id="backToQuizBtn" type="button" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm transition">
+            العودة للأسئلة
+          </button>
+          <button id="restartSummaryBtn" type="button" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm transition">
+            بدء اختبار جديد
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Vocab Quick Reference Modal -->
+  <div id="vocabModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-card border border-slate-700 rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">مرجع سريع: مثال فوكاب لكل وحدة</h3>
+          <p class="text-xs text-slate-400">مراجعة سريعة للمصطلحات الأساسية قبل الاختبار</p>
+        </div>
+        <button id="closeVocabBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">إغلاق ✕</button>
+      </div>
+      <div id="vocabModalList" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Toast Message (replaces alert/confirm) -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 border border-sky-400/50 text-sky-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-xl"></div>
+
+  <script>
+    // 1 example per unit for the Vocab Quick Reference Modal
+    const VOCAB_EXAMPLES = [
+      {
+        unit: 'Unit 1 · Action',
+        term: 'nozzle',
+        meaningAr: 'فوهة خرطوم الوقود',
+        en: 'Fuel comes out of the nozzle at the end of the fuel hose.',
+        ar: 'يخرج الوقود من الفوهة الموجودة في نهاية خرطوم الوقود.'
+      },
+      {
+        unit: 'Unit 2 · Work',
+        term: 'shift',
+        meaningAr: 'وردية / فترة عمل',
+        en: 'The technician works a morning shift from 7 a.m. to 3 p.m.',
+        ar: 'يعمل الفني وردية صباحية من الساعة 7 صباحاً حتى 3 عصراً.'
+      },
+      {
+        unit: 'Unit 4 · Processes',
+        term: 'chute',
+        meaningAr: 'مزلق / أنبوب مائل',
+        en: 'Metal parts slide down the chute to the packing station.',
+        ar: 'تنزلق القطع المعدنية عبر المزلق إلى محطة التغليف.'
+      },
+      {
+        unit: 'Unit 5 · Descriptions',
+        term: 'wrench',
+        meaningAr: 'مفتاح ربط / صواميل',
+        en: 'Use a wrench to loosen the tight nuts on the frame.',
+        ar: 'استخدم مفتاح الربط لفك الصواميل المشدودة على الإطار.'
+      },
+      {
+        unit: 'Unit 6 · Procedures',
+        term: 'pallet',
+        meaningAr: 'منصة خشبية للتحميل',
+        en: 'Goods are stacked on a wooden pallet so the forklift can lift them.',
+        ar: 'تُكدس البضائع على منصة خشبية ليتمكن رافع الشوكة من رفعها.'
+      },
+      {
+        unit: 'Unit 7 · Services',
+        term: 'firewall',
+        meaningAr: 'جدار حماية شبكي',
+        en: 'Check if the firewall is blocking the new software update.',
+        ar: 'تحقق مما إذا كان جدار الحماية يمنع تحديث البرنامج الجديد.'
+      }
+    ];
+
+    // 50 Questions strictly derived from the uploaded Technical English 2 documents
+    const QUESTIONS = [
+      // UNIT 1 (1-9)
+      {
+        id: 1, unit: 1, type: 'MCQ', skill: 'Vocabulary',
+        q: '1. Fuel comes out of the ______ at the end of the fuel hose.',
+        options: { A: 'socket', B: 'nozzle', C: 'visor', D: 'lane' },
+        answer: 'B',
+        explanation: 'الفوهة (nozzle) هي الجزء الموجود في نهاية خرطوم الوقود والذي يخرج منه الوقود.',
+        vocabExample: { en: 'The mechanic pushes the nozzle into the fuel socket.', ar: 'يدفع الميكانيكي الفوهة داخل فتحة الوقود.' }
+      },
+      {
+        id: 2, unit: 1, type: 'MCQ', skill: 'Vocabulary',
+        q: '2. The mechanics use a ______ to raise the car off the ground.',
+        options: { A: 'hose', B: 'flap', C: 'jack', D: 'crew' },
+        answer: 'C',
+        explanation: 'الرافعة (jack) تُستخدم لرفع السيارة عن الأرض أثناء التوقف للصيانة.',
+        vocabExample: { en: 'The wheel-jack team lifts the car quickly.', ar: 'يرفع فريق الرافعة السيارة بسرعة.' }
+      },
+      {
+        id: 3, unit: 1, type: 'MCQ', skill: 'Grammar',
+        q: '3. Change the report into an instruction: "The fuel team pushes the nozzle into the socket."',
+        options: { A: 'To push the nozzle into the socket.', B: 'Pushes the nozzle into the socket.', C: 'You pushing the nozzle into the socket.', D: 'Push the nozzle into the socket.' },
+        answer: 'D',
+        explanation: 'صيغة الأمر (Imperative) تبدأ بالفعل المجرد بدون فاعل أو إضافات.'
+      },
+      {
+        id: 4, unit: 1, type: 'MCQ', skill: 'Grammar',
+        q: '4. Which sentence is correct for a phrasal verb with a pronoun object?',
+        options: { A: 'Take off them.', B: 'Take them off.', C: 'Takes them off.', D: 'Take them of.' },
+        answer: 'B',
+        explanation: 'مع الأفعال المركبة المنفصلة، يأتي الضمير (them / it) بين الفعل وحرف الجر.'
+      },
+      {
+        id: 5, unit: 1, type: 'MCQ', skill: 'Grammar',
+        q: '5. Teacher: "Back up the files." Student: "Right. ______ now."',
+        options: { A: "I'm backing up them", B: 'I backing them up', C: "I'm backing them up", D: "I'm back them up" },
+        answer: 'C',
+        explanation: 'نستخدم المضارع المستمر لبيان عمل جارٍ الآن، مع وضع الضمير them في المنتصف.'
+      },
+      {
+        id: 6, unit: 1, type: 'MCQ', skill: 'Grammar',
+        q: '6. You start the outboard motor ______ the cord.',
+        options: { A: 'by pull', B: 'for pulling', C: 'with pull', D: 'by pulling' },
+        answer: 'D',
+        explanation: 'لشرح الطريقة (Method) نستخدم by + verb-ing.'
+      },
+      {
+        id: 7, unit: 1, type: 'MCQ', skill: 'Grammar',
+        q: '7. The robot can look ahead ______ a camera in its head.',
+        options: { A: 'by means', B: 'by looking', C: 'for using', D: 'by means of' },
+        answer: 'D',
+        explanation: 'العبارة by means of تعني "بواسطة / عن طريق" وتُستخدم قبل الأسماء والأجهزة.'
+      },
+      {
+        id: 8, unit: 1, type: 'MCQ', skill: 'Vocabulary',
+        q: '8. Before they take the old wheels off, the wheel-gun mechanics ______ the nuts.',
+        options: { A: 'tighten', B: 'lower', C: 'loosen', D: 'adjust' },
+        answer: 'C',
+        explanation: 'loosen تعني "يفك / يرخّي" الصواميل قبل إزالة العجلات القديمة.'
+      },
+      {
+        id: 9, unit: 1, type: 'TF', skill: 'Grammar',
+        q: '9. "Log it in." is a grammatically correct instruction for logging into a system.',
+        options: { T: 'True', F: 'False' },
+        answer: 'F',
+        explanation: 'الفعل log in لا يأخذ مفعولاً به (ضمير it)؛ الصحيح: Log in to the system.'
+      },
+
+      // UNIT 2 (10-17)
+      {
+        id: 10, unit: 2, type: 'MCQ', skill: 'Vocabulary',
+        q: '10. A period of work, for example 7 a.m. to 3 p.m., is a ______.',
+        options: { A: 'shift', B: 'routine', C: 'leave', D: 'duty' },
+        answer: 'A',
+        explanation: 'shift تعني وردية أو فترة عمل محددة.',
+        vocabExample: { en: 'She is on the night shift this week.', ar: 'هي في الوردية الليلية هذا الأسبوع.' }
+      },
+      {
+        id: 11, unit: 2, type: 'MCQ', skill: 'Grammar',
+        q: '11. Nora ______ the backups every morning.',
+        options: { A: 'check', B: 'checking', C: 'checks', D: 'is check' },
+        answer: 'C',
+        explanation: 'مع المفرد الغائب (Nora) في المضارع البسيط نضيف s للفعل.'
+      },
+      {
+        id: 12, unit: 2, type: 'MCQ', skill: 'Grammar',
+        q: '12. Look! The server ______ now.',
+        options: { A: 'restarts', B: 'is restarting', C: 'restart', D: 'restarted' },
+        answer: 'B',
+        explanation: 'كلمة Look! تدل على حدث يحدث الآن فنستخدم المضارع المستمر.'
+      },
+      {
+        id: 13, unit: 2, type: 'MCQ', skill: 'Grammar',
+        q: '13. The phone is ringing. I ______ answer it.',
+        options: { A: 'am going to', B: 'will', C: 'am meeting', D: 'hope' },
+        answer: 'B',
+        explanation: 'نستخدم will للقرارات السريعة الفورية وقت الكلام.'
+      },
+      {
+        id: 14, unit: 2, type: 'MCQ', skill: 'Grammar',
+        q: '14. Choose the correct Past Simple question.',
+        options: { A: 'Where you studied?', B: 'Did you finished the project?', C: 'Where did you study?', D: 'Did you went there?' },
+        answer: 'C',
+        explanation: 'بعد did نستخدم الفعل في المصدر المجرد (study) وليس الماضي.'
+      },
+      {
+        id: 15, unit: 2, type: 'MCQ', skill: 'Vocabulary',
+        q: '15. The lab ______ maintains all the technical equipment.',
+        options: { A: 'technician', B: 'technical', C: 'electricity', D: 'engineering' },
+        answer: 'A',
+        explanation: 'technician هو الشخص الفني المختص بصيانة المعدات.'
+      },
+      {
+        id: 16, unit: 2, type: 'TF', skill: 'Grammar',
+        q: '16. "She knows the password." uses the Present Simple correctly with a stative verb.',
+        options: { T: 'True', F: 'False' },
+        answer: 'T',
+        explanation: 'الأفعال الإدراكية مثل know لا تُستخدم عادةً في المضارع المستمر.'
+      },
+      {
+        id: 17, unit: 2, type: 'TF', skill: 'Grammar',
+        q: '17. "I didn\'t went to the interview." is correct Past Simple.',
+        options: { T: 'True', F: 'False' },
+        answer: 'F',
+        explanation: 'بعد didn\'t نستخدم المصدر: I didn\'t go to the interview.'
+      },
+
+      // UNIT 4 (18-25)
+      {
+        id: 18, unit: 4, type: 'MCQ', skill: 'Vocabulary',
+        q: '18. A sloping tube that material slides down is a ______.',
+        options: { A: 'bolt', B: 'scoop', C: 'chute', D: 'weld' },
+        answer: 'C',
+        explanation: 'chute هو المزلق أو الأنبوب المائل الذي تنزلق فيه المواد.',
+        vocabExample: { en: 'Grain drops down the chute into the truck.', ar: 'تسقط الحبوب عبر المزلق إلى الشاحنة.' }
+      },
+      {
+        id: 19, unit: 4, type: 'MCQ', skill: 'Grammar',
+        q: '19. Hydraulic cylinders push the cutter. (Passive)',
+        options: { A: 'The cutter is pushed by hydraulic cylinders.', B: 'The cutter are pushed by hydraulic cylinders.', C: 'The cutter pushed by hydraulic cylinders.', D: 'The cutter is push by hydraulic cylinders.' },
+        answer: 'A',
+        explanation: 'المبني للمجهول في المضارع: is/are + التصريف الثالث (is pushed).'
+      },
+      {
+        id: 20, unit: 4, type: 'MCQ', skill: 'Grammar',
+        q: '20. The parts are numbered ______ the robot can find them.',
+        options: { A: 'to', B: 'for', C: 'so that', D: 'by' },
+        answer: 'C',
+        explanation: 'نستخدم so that لبيان الغرض عندما يتبعها جملة كاملة (فاعل + فعل).'
+      },
+      {
+        id: 21, unit: 4, type: 'MCQ', skill: 'Grammar',
+        q: '21. A conveyor belt is used ______ moving the parts around the plant.',
+        options: { A: 'to', B: 'for', C: 'so that', D: 'of' },
+        answer: 'B',
+        explanation: 'نستخدم for + verb-ing لبيان الوظيفة.'
+      },
+      {
+        id: 22, unit: 4, type: 'MCQ', skill: 'Grammar',
+        q: '22. Contact our technician, ______ will repair your card.',
+        options: { A: 'which', B: 'where', C: 'who', D: 'whose' },
+        answer: 'C',
+        explanation: 'نستخدم who للإشارة إلى الأشخاص (technician).'
+      },
+      {
+        id: 23, unit: 4, type: 'MCQ', skill: 'Grammar',
+        q: '23. The data is sent to the router, ______ finds the best route.',
+        options: { A: 'who', B: 'which', C: 'what', D: 'whom' },
+        answer: 'B',
+        explanation: 'نستخدم which للإشارة إلى الأجهزة والأشياء غير العاقلة.'
+      },
+      {
+        id: 24, unit: 4, type: 'TF', skill: 'Grammar',
+        q: '24. "My computer has a DTV card, which it is connected by cable." is correct.',
+        options: { T: 'True', F: 'False' },
+        answer: 'F',
+        explanation: 'لا نكرر الضمير it بعد which؛ الصحيح: which is connected by cable.'
+      },
+      {
+        id: 25, unit: 4, type: 'TF', skill: 'Grammar',
+        q: '25. "Where are the parts delivered?" is a correct passive question.',
+        options: { T: 'True', F: 'False' },
+        answer: 'T',
+        explanation: 'صياغة السؤال في المبني للمجهول صحيحة: Where + are + subject + past participle.'
+      },
+
+      // UNIT 5 (26-33)
+      {
+        id: 26, unit: 5, type: 'MCQ', skill: 'Vocabulary',
+        q: '26. A ______ is a tool used for loosening tight nuts and bolts.',
+        options: { A: 'wrench', B: 'chute', C: 'scoop', D: 'propeller' },
+        answer: 'A',
+        explanation: 'wrench هو مفتاح الربط المستخدم لفك الصواميل والمسامير.',
+        vocabExample: { en: 'Keep a wrench in your toolbox.', ar: 'احتفظ بمفتاح ربط في حقيبة أدواتك.' }
+      },
+      {
+        id: 27, unit: 5, type: 'MCQ', skill: 'Grammar',
+        q: '27. transmit → ______',
+        options: { A: 'transmiter', B: 'transmition', C: 'transmiting', D: 'transmitter' },
+        answer: 'D',
+        explanation: 'اسم الفاعل (agent noun) من transmit هو transmitter.'
+      },
+      {
+        id: 28, unit: 5, type: 'MCQ', skill: 'Grammar',
+        q: '28. This machine is used ______ drinking water.',
+        options: { A: 'for producing', B: 'for produce', C: 'to producing', D: 'producing to' },
+        answer: 'A',
+        explanation: 'بعد used for نستخدم verb-ing (producing).'
+      },
+      {
+        id: 29, unit: 5, type: 'MCQ', skill: 'Grammar',
+        q: '29. You use this device ______ batteries.',
+        options: { A: 'to charging', B: 'for charge', C: 'to charge', D: 'charging to' },
+        answer: 'C',
+        explanation: 'بعد used to / use X to نستخدم الفعل في المصدر المجرد (charge).'
+      },
+      {
+        id: 30, unit: 5, type: 'MCQ', skill: 'Vocabulary',
+        q: '30. The adjective from "sphere" is ______.',
+        options: { A: 'spheric', B: 'spheral', C: 'sphereic', D: 'spherical' },
+        answer: 'D',
+        explanation: 'الصفة من sphere هي spherical (كروي).'
+      },
+      {
+        id: 31, unit: 5, type: 'MCQ', skill: 'Grammar',
+        q: '31. Choose the correct definition.',
+        options: {
+          A: 'A compiler is a program which translates source code.',
+          B: 'A compiler is a program, which translates source code.',
+          C: 'A compiler is a program who translates source code.',
+          D: 'A compiler is a program which it translates source code.'
+        },
+        answer: 'A',
+        explanation: 'في التعريفات المحددة (Defining clauses) لا نضع فاصلة قبل which ولا نكرر الضمير.'
+      },
+      {
+        id: 32, unit: 5, type: 'TF', skill: 'Grammar',
+        q: '32. "It is used to cutting metal" is correct English.',
+        options: { T: 'True', F: 'False' },
+        answer: 'F',
+        explanation: 'بعد used to نستخدم المصدر: used to cut metal.'
+      },
+      {
+        id: 33, unit: 5, type: 'TF', skill: 'Vocabulary',
+        q: '33. When we add -er to "receive" we keep the final -e: receiveer.',
+        options: { T: 'True', F: 'False' },
+        answer: 'F',
+        explanation: 'نحذف حرف e الأخير قبل إضافة -er: receiver.'
+      },
+
+      // UNIT 6 (34-41)
+      {
+        id: 34, unit: 6, type: 'MCQ', skill: 'Vocabulary',
+        q: '34. Goods are stacked on a flat wooden ______ so a forklift truck can lift them.',
+        options: { A: 'palette', B: 'ramp', C: 'pallet', D: 'gantry' },
+        answer: 'C',
+        explanation: 'pallet هي المنصة الخشبية المسطحة لتحميل البضائع.',
+        vocabExample: { en: 'Place the boxes neatly on the pallet.', ar: 'ضع الصناديق بترتيب على المنصة الخشبية.' }
+      },
+      {
+        id: 35, unit: 6, type: 'MCQ', skill: 'Vocabulary',
+        q: '35. The label PERISHABLE means that the goods ______.',
+        options: { A: 'are very heavy', B: 'go bad quickly', C: 'must be kept upside down', D: 'are made of glass' },
+        answer: 'B',
+        explanation: 'perishable تعني سريع التلف أو الفساد.'
+      },
+      {
+        id: 36, unit: 6, type: 'MCQ', skill: 'Grammar',
+        q: '36. Helmets ______ in the warehouse.',
+        options: { A: 'must worn', B: 'must to be worn', C: 'must be worn', D: 'must be wear' },
+        answer: 'C',
+        explanation: 'المبني للمجهول مع الأفعال الناقصة: modal + be + past participle.'
+      },
+      {
+        id: 37, unit: 6, type: 'MCQ', skill: 'Grammar',
+        q: '37. Large boxes ______ on the higher shelves.',
+        options: { A: 'should not stacked', B: 'should be not stack', C: 'should not be stacked', D: 'not should be stacked' },
+        answer: 'C',
+        explanation: 'النفي في المبني للمجهول مع should: should not be + past participle.'
+      },
+      {
+        id: 38, unit: 6, type: 'MCQ', skill: 'Grammar',
+        q: '38. Choose the correct sentence.',
+        options: {
+          A: 'If the alarm will ring, leave the building.',
+          B: 'If the alarm rings, you should to leave.',
+          C: 'If the alarm rings, leave the building.',
+          D: 'If the alarm is ringing, you must to leave.'
+        },
+        answer: 'C',
+        explanation: 'بعد if نستخدم المضارع البسيط (rings) وليس will، ولا نضع to بعد should.'
+      },
+      {
+        id: 39, unit: 6, type: 'Vocabulary',
+        q: '39. A circular junction with several exits is a ______.',
+        options: { A: 'flyover', B: 'slip road', C: 'gantry', D: 'roundabout' },
+        answer: 'D',
+        explanation: 'roundabout هو الدوار المروري.'
+      },
+      {
+        id: 40, unit: 6, type: 'TF', skill: 'Grammar',
+        q: '40. "You don\'t have to wear gloves" means that gloves are forbidden.',
+        options: { T: 'True', F: 'False' },
+        answer: 'F',
+        explanation: 'don\'t have to تعني "غير ضروري / غير إلزامي"، أما المنع فهو must not.'
+      },
+      {
+        id: 41, unit: 6, type: 'TF', skill: 'Vocabulary',
+        q: '41. An underpass is a road that passes over another road.',
+        options: { T: 'True', F: 'False' },
+        answer: 'F',
+        explanation: 'underpass يمر تحت الطريق، بينما flyover يمر فوقه.'
+      },
+
+      // UNIT 7 (42-50)
+      {
+        id: 42, unit: 7, type: 'MCQ', skill: 'Vocabulary',
+        q: '42. The program that protects your computer from attacks is a ______.',
+        options: { A: 'router', B: 'firewall', C: 'resolution', D: 'refund' },
+        answer: 'B',
+        explanation: 'firewall هو جدار الحماية الذي يحمي الحاسوب من الهجمات.',
+        vocabExample: { en: 'Enable the firewall to block suspicious traffic.', ar: 'فعّل جدار الحماية لمنع الحركة المشبوهة.' }
+      },
+      {
+        id: 43, unit: 7, type: 'MCQ', skill: 'Vocabulary',
+        q: '43. The glass has a line across it. It is ______.',
+        options: { A: 'cracked', B: 'dented', C: 'twisted', D: 'burnt' },
+        answer: 'A',
+        explanation: 'cracked تعني متشقق أو به خط شروخ.'
+      },
+      {
+        id: 44, unit: 7, type: 'MCQ', skill: 'Grammar',
+        q: '44. Lisa is sure: the firewall ______ blocking the pop-ups.',
+        options: { A: 'must to be', B: 'must be', C: 'might be', D: 'may is' },
+        answer: 'B',
+        explanation: 'للاستنتاج المؤكد في الحاضر نستخدم must be.'
+      },
+      {
+        id: 45, unit: 7, type: 'MCQ', skill: 'Grammar',
+        q: '45. You ______ the REMEMBER PASSWORD box. (certain, past)',
+        options: { A: 'must checked', B: 'must have check', C: 'must have checked', D: 'must be checked' },
+        answer: 'C',
+        explanation: 'للاستنتاج المؤكد في الماضي نستخدم must have + past participle.'
+      },
+      {
+        id: 46, unit: 7, type: 'MCQ', skill: 'Grammar',
+        q: '46. ______ clicking on the "undo" button.',
+        options: { A: 'Try', B: 'Try to', C: 'To try', D: 'Trying to' },
+        answer: 'A',
+        explanation: 'نستخدم Try + verb-ing لتقديم اقتراح عملي للتجربة.'
+      },
+      {
+        id: 47, unit: 7, type: 'MCQ', skill: 'Grammar',
+        q: '47. Three walkways ______ between the towers.',
+        options: { A: 'was built', B: 'were built', C: 'were build', D: 'are built' },
+        answer: 'B',
+        explanation: 'walkways جمع، لذا نستخدم were built في الماضي المجهول.'
+      },
+      {
+        id: 48, unit: 7, type: 'Grammar',
+        q: '48. Which phrase introduces good news?',
+        options: {
+          A: 'Unfortunately, ...',
+          B: 'I was sorry to hear that...',
+          C: 'I would like to apologise for...',
+          D: 'I am pleased to inform you that...'
+        },
+        answer: 'D',
+        explanation: 'عبارة I am pleased to inform you that تُستخدم لتقديم الأخبار الجيدة.'
+      },
+      {
+        id: 49, unit: 7, type: 'TF', skill: 'Grammar',
+        q: '49. "Why don\'t you to reboot the router?" is correct English.',
+        options: { T: 'True', F: 'False' },
+        answer: 'F',
+        explanation: 'بعد Why don\'t you نستخدم المصدر بدون to: Why don\'t you reboot the router?'
+      },
+      {
+        id: 50, unit: 7, type: 'TF', skill: 'Vocabulary',
+        q: '50. If a corner is "dented", it is completely broken off.',
+        options: { T: 'True', F: 'False' },
+        answer: 'F',
+        explanation: 'dented تعني منطبع أو مضغوط للداخل، وليست مكسورة بالكامل.'
+      }
+    ];
+
+    // App State
+    let state = {
+      unitFilter: 'ALL',
+      skillFilter: 'ALL',
+      typeFilter: 'ALL',
+      reviewMistakesOnly: false,
+      currentIndex: 0,
+      answers: {}, // questionId -> selectedKey
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    function getFilteredQuestions() {
+      return QUESTIONS.filter((q) => {
+        if (state.unitFilter !== 'ALL' && q.unit !== Number(state.unitFilter)) return false;
+        if (state.skillFilter !== 'ALL' && q.skill !== state.skillFilter) return false;
+        if (state.typeFilter !== 'ALL' && q.type !== state.typeFilter) return false;
+        if (state.reviewMistakesOnly) {
+          const userAns = state.answers[q.id];
+          if (!userAns || userAns === q.answer) return false;
+        }
+        return true;
+      });
+    }
+
+    function calculateScore() {
+      let correct = 0;
+      let answered = 0;
+      for (const q of QUESTIONS) {
+        if (state.answers[q.id]) {
+          answered++;
+          if (state.answers[q.id] === q.answer) correct++;
+        }
+      }
+      return { correct, answered };
+    }
+
+    function updateHeader() {
+      const { correct, answered } = calculateScore();
+      document.getElementById('headerScore').textContent = `${correct} / ${answered}`;
+      const pct = Math.round((answered / QUESTIONS.length) * 100);
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    function renderQuestion() {
+      const list = getFilteredQuestions();
+      const quizSection = document.getElementById('quizSection');
+      const summarySection = document.getElementById('summarySection');
+      summarySection.classList.add('hidden');
+      quizSection.classList.remove('hidden');
+
+      if (list.length === 0) {
+        document.getElementById('questionText').textContent = 'No questions match the selected filters.';
+        document.getElementById('optionsContainer').innerHTML = '';
+        document.getElementById('feedbackBox').classList.add('hidden');
+        document.getElementById('questionCounter').textContent = '0 / 0';
+        showToast('لا توجد أسئلة مطابقة للفلتر الحالي');
+        return;
+      }
+
+      if (state.currentIndex >= list.length) state.currentIndex = 0;
+      if (state.currentIndex < 0) state.currentIndex = list.length - 1;
+
+      const q = list[state.currentIndex];
+      const userAns = state.answers[q.id] || null;
+      const isAnswered = userAns !== null;
+
+      document.getElementById('unitBadge').textContent = `Unit ${q.unit}`;
+      document.getElementById('typeBadge').textContent = q.type === 'MCQ' ? 'MCQ (A/B/C/D)' : 'True / False';
+      document.getElementById('skillBadge').textContent = q.skill;
+      document.getElementById('questionCounter').textContent = `Question ${state.currentIndex + 1} / ${list.length}`;
+      document.getElementById('questionText').textContent = q.q;
+
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+
+      const keys = Object.keys(q.options);
+      keys.forEach((key, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.key = key;
+
+        let styleClass = 'bg-slate-900/90 hover:bg-slate-800 border-slate-700 text-slate-100';
+        if (isAnswered) {
+          if (key === q.answer) {
+            styleClass = 'bg-emerald-950/80 border-emerald-400 text-emerald-200 ring-1 ring-emerald-400/50';
+          } else if (key === userAns && key !== q.answer) {
+            styleClass = 'bg-rose-950/80 border-rose-400 text-rose-200 ring-1 ring-rose-400/50';
+          } else {
+            styleClass = 'bg-slate-900/50 border-slate-800 text-slate-500';
+          }
+        }
+
+        btn.className = `w-full text-left p-4 rounded-2xl border transition flex items-center justify-between gap-3 ${styleClass}`;
+        btn.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-slate-950 border border-slate-700 flex items-center justify-center font-en font-bold text-xs text-sky-300">${key}</span>
+            <span class="font-en text-sm sm:text-base font-medium">${q.options[key]}</span>
+          </div>
+          <span class="font-en text-[11px] text-slate-400">${idx + 1}</span>
+        `;
+
+        btn.addEventListener('click', () => selectAnswer(q, key));
+        optionsContainer.appendChild(btn);
+      });
+
+      const feedbackBox = document.getElementById('feedbackBox');
+      if (isAnswered) {
+        const isCorrect = userAns === q.answer;
+        feedbackBox.classList.remove('hidden');
+        feedbackBox.className = `rounded-2xl border p-4 sm:p-5 space-y-3 fade-in ${
+          isCorrect
+            ? 'bg-emerald-950/40 border-emerald-500/40'
+            : 'bg-rose-950/40 border-rose-500/40'
+        }`;
+        document.getElementById('feedbackStatus').textContent = isCorrect ? 'إجابة صحيحة! أحسنت' : 'إجابة غير صحيحة';
+        document.getElementById('feedbackStatus').className = `font-bold text-sm sm:text-base ${
+          isCorrect ? 'text-emerald-300' : 'text-rose-300'
+        }`;
+        document.getElementById('feedbackCorrectKey').textContent = `Correct: ${q.answer}`;
+        document.getElementById('feedbackExplanation').textContent = q.explanation;
+
+        const vocabBox = document.getElementById('vocabExampleBox');
+        if (q.vocabExample) {
+          vocabBox.classList.remove('hidden');
+          document.getElementById('vocabExampleEn').textContent = q.vocabExample.en;
+          document.getElementById('vocabExampleAr').textContent = q.vocabExample.ar;
+        } else {
+          vocabBox.classList.add('hidden');
+        }
+      } else {
+        feedbackBox.classList.add('hidden');
+      }
+
+      document.getElementById('prevBtn').disabled = state.currentIndex === 0;
+      updateHeader();
+    }
+
+    function selectAnswer(q, key) {
+      state.answers[q.id] = key;
+      renderQuestion();
+    }
+
+    function showSummary() {
+      document.getElementById('quizSection').classList.add('hidden');
+      document.getElementById('summarySection').classList.remove('hidden');
+
+      const { correct } = calculateScore();
+      const pct = Math.round((correct / QUESTIONS.length) * 100);
+      document.getElementById('finalScoreText').textContent = `${correct} / ${QUESTIONS.length}`;
+      document.getElementById('finalPercentText').textContent = `${pct}%`;
+
+      // Unit breakdown
+      const units = [1, 2, 4, 5, 6, 7];
+      const unitEl = document.getElementById('unitBreakdown');
+      unitEl.innerHTML = units.map((u) => {
+        const qs = QUESTIONS.filter((q) => q.unit === u);
+        const c = qs.filter((q) => state.answers[q.id] === q.answer).length;
+        return `<div class="flex items-center justify-between bg-slate-900/70 px-3 py-2 rounded-xl border border-slate-800">
+          <span class="font-en font-semibold text-slate-200">Unit ${u}</span>
+          <span class="font-en font-bold text-emerald-400">${c} / ${qs.length}</span>
+        </div>`;
+      }).join('');
+
+      // Skill breakdown
+      const skills = ['Vocabulary', 'Grammar'];
+      const skillEl = document.getElementById('skillBreakdown');
+      skillEl.innerHTML = skills.map((s) => {
+        const qs = QUESTIONS.filter((q) => q.skill === s);
+        const c = qs.filter((q) => state.answers[q.id] === q.answer).length;
+        return `<div class="flex items-center justify-between bg-slate-900/70 px-3 py-2 rounded-xl border border-slate-800">
+          <span class="font-en font-semibold text-slate-200">${s}</span>
+          <span class="font-en font-bold text-sky-400">${c} / ${qs.length}</span>
+        </div>`;
+      }).join('');
+    }
+
+    function renderVocabModal() {
+      const listEl = document.getElementById('vocabModalList');
+      listEl.innerHTML = VOCAB_EXAMPLES.map((item) => `
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-en text-xs font-bold text-sky-300">${item.unit}</span>
+            <span class="text-xs text-amber-300 font-semibold">${item.term} — ${item.meaningAr}</span>
+          </div>
+          <p class="ltr-block font-en text-sm text-white font-medium">${item.en}</p>
+          <p class="text-xs text-slate-400">${item.ar}</p>
+        </div>
+      `).join('');
+    }
+
+    // Event Listeners
+    document.querySelectorAll('.unit-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.unitFilter = btn.dataset.unit;
+        state.reviewMistakesOnly = false;
+        state.currentIndex = 0;
+        document.querySelectorAll('.unit-btn').forEach((b) => {
+          b.className = 'unit-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700';
+        });
+        btn.className = 'unit-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition bg-sky-500/20 border-sky-400 text-sky-200';
+        renderQuestion();
+      });
+    });
+
+    document.getElementById('skillFilter').addEventListener('change', (e) => {
+      state.skillFilter = e.target.value;
+      state.reviewMistakesOnly = false;
+      state.currentIndex = 0;
+      renderQuestion();
+    });
+
+    document.getElementById('typeFilter').addEventListener('change', (e) => {
+      state.typeFilter = e.target.value;
+      state.reviewMistakesOnly = false;
+      state.currentIndex = 0;
+      renderQuestion();
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      state.currentIndex--;
+      renderQuestion();
+    });
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      const list = getFilteredQuestions();
+      if (state.currentIndex < list.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      } else {
+        showSummary();
+      }
+    });
+
+    document.getElementById('finishBtn').addEventListener('click', showSummary);
+    document.getElementById('backToQuizBtn').addEventListener('click', renderQuestion);
+
+    document.getElementById('reviewMistakesBtn').addEventListener('click', () => {
+      state.reviewMistakesOnly = true;
+      state.currentIndex = 0;
+      renderQuestion();
+    });
+
+    function resetQuiz() {
+      state.answers = {};
+      state.currentIndex = 0;
+      state.reviewMistakesOnly = false;
+      renderQuestion();
+      showToast('تمت إعادة تعيين الاختبار');
+    }
+
+    document.getElementById('resetBtn').addEventListener('click', resetQuiz);
+    document.getElementById('restartSummaryBtn').addEventListener('click', resetQuiz);
+
+    document.getElementById('openVocabBtn').addEventListener('click', () => {
+      renderVocabModal();
+      document.getElementById('vocabModal').classList.remove('hidden');
+    });
+    document.getElementById('closeVocabBtn').addEventListener('click', () => {
+      document.getElementById('vocabModal').classList.add('hidden');
+    });
+
+    // Keyboard navigation & selection
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('vocabModal').classList.contains('hidden')) {
+        if (e.key === 'Escape') document.getElementById('vocabModal').classList.add('hidden');
+        return;
+      }
+      if (!document.getElementById('summarySection').classList.contains('hidden')) return;
+
+      const list = getFilteredQuestions();
+      if (!list.length) return;
+      const q = list[state.currentIndex];
+
+      if (e.key === 'ArrowLeft') {
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          renderQuestion();
+        }
+      } else if (e.key === 'ArrowRight') {
+        if (state.currentIndex < list.length - 1) {
+          state.currentIndex++;
+          renderQuestion();
+        }
+      } else {
+        const k = e.key.toUpperCase();
+        if (q.type === 'MCQ') {
+          const map = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', 'A': 'A', 'B': 'B', 'C': 'C', 'D': 'D' };
+          if (map[k]) selectAnswer(q, map[k]);
+        } else if (q.type === 'TF') {
+          const map = { '1': 'T', '2': 'F', 'T': 'T', 'F': 'F', 'A': 'T', 'B': 'F' };
+          if (map[k]) selectAnswer(q, map[k]);
+        }
+      }
+    });
+
+    // Initial Render
+    renderQuestion();
+  </script>
+</body>
+</html>
