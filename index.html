@@ -97,6 +97,37 @@
 
   <!-- Main Container -->
   <main class="max-w-5xl mx-auto px-4 py-6 space-y-5">
+    <!-- Mode Switcher Tabs: Rules First, then Practice -->
+    <div class="grid grid-cols-2 gap-2 bg-slate-950/90 border border-slate-800 p-1.5 rounded-2xl shadow-lg">
+      <button id="tabGrammarBtn" type="button" class="mode-tab py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-sky-500 text-slate-950 shadow-lg shadow-sky-500/20">
+        <span>١. شرح القواعد (ابدأ هنا)</span>
+      </button>
+      <button id="tabQuizBtn" type="button" class="mode-tab py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 text-slate-300 hover:bg-slate-800/70">
+        <span>٢. التمارين التفاعلية (100 سؤال)</span>
+      </button>
+    </div>
+
+    <!-- Grammar Study Section (Shown first) -->
+    <section id="grammarSection" class="fade-in space-y-4">
+      <div class="bg-card/90 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">ملخص القواعد السريع قبل الحل</h2>
+          <p class="text-xs text-slate-400 mt-0.5">اختر الوحدة لقراءة القاعدة ومثالها، ثم اضغط "تدرّب على الوحدة" للانتقال مباشرة لأسئلتها.</p>
+        </div>
+        <button id="startAllQuizBtn" type="button" class="shrink-0 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-extrabold transition">
+          ابدأ جميع التمارين (100) ←
+        </button>
+      </div>
+
+      <!-- Grammar Unit Filter Pills -->
+      <div id="grammarUnitTabs" class="flex flex-wrap items-center gap-1.5"></div>
+
+      <!-- Grammar Cards Grid -->
+      <div id="grammarCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- Practice Wrapper (Hidden initially until user switches to Practice) -->
+    <div id="practiceWrapper" class="hidden space-y-5">
     <!-- Filters Bar -->
     <section class="bg-card/90 border border-slate-800/90 rounded-2xl p-4 shadow-xl space-y-3">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -239,6 +270,7 @@
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <!-- Vocab Quick Reference Modal -->
@@ -439,7 +471,67 @@
 
     const QUESTIONS = [...PART_1_QUESTIONS, ...PART_2_QUESTIONS];
 
+    // Concise Grammar Rules per Unit (Study First Mode)
+    const GRAMMAR_RULES = [
+      {
+        unit: 1,
+        title: 'Unit 1: Action (الأمر والأفعال المركبة)',
+        rules: [
+          { name: 'Imperatives (صيغة الأمر)', rule: 'للتعليمات نبدأ بالفعل المجرد بدون فاعل، وللنهي نستخدم Do not / Don\'t.', example: 'Pull the handle. / Do not touch live wires.' },
+          { name: 'Phrasal Verbs + Pronoun', rule: 'إذا كان المفعول به ضميراً (it / them) نضعه في المنتصف بين الفعل وحرف الجر.', example: 'Turn it off. / Take them off. (✗ Turn off it)' },
+          { name: 'Method (by + -ing / by means of)', rule: 'by + verb-ing لبيان الطريقة، وby means of + noun للأداة أو الجهاز.', example: 'Calibrate by turning the screw. / Lift by means of a jack.' }
+        ]
+      },
+      {
+        unit: 2,
+        title: 'Unit 2: Work (الأزمنة والمستقبل)',
+        rules: [
+          { name: 'Present Simple vs Continuous', rule: 'المضارع البسيط للروتين والحقائق الثابتة والمواعيد الرسمية، والمستمر للحدث الجاري الآن.', example: 'He visits every Monday. / Look! The temperature is rising.' },
+          { name: 'Future Forms (will / going to)', rule: 'going to للتنبؤ المبني على دليل مرئي، والمضارع البسيط لجداول المواعيد الثابتة.', example: 'It has cracks; it is going to collapse. / The flight leaves at 08:30.' },
+          { name: 'Past Simple (الماضي البسيط)', rule: 'لحدث انتهى في وقت محدد بالماضي (yesterday / ago). انتبه: بعد didn\'t وDid يرجع الفعل للمصدر.', example: 'They completed the work yesterday. / Did you finish?' }
+        ]
+      },
+      {
+        unit: 4,
+        title: 'Unit 4: Processes (المبني للمجهول والغرض)',
+        rules: [
+          { name: 'Present & Past Passive', rule: 'التركيز على العملية لا الفاعل: am/is/are + V3 (مضارع) و was/were + V3 (ماضٍ).', example: 'Impurities are removed. / Two plates were welded.' },
+          { name: 'Purpose (to / in order to / for / so that)', rule: 'to / in order to + مصدر، و for + verb-ing، و so that + جملة كاملة.', example: 'in order to prevent / for transferring / so that flow remains constant.' },
+          { name: 'Relative Clauses (which / who)', rule: 'which للأجهزة وغير العاقل، و who للأشخاص والمهن الفنية.', example: 'a device which measures heat / the welder who assembled it.' }
+        ]
+      },
+      {
+        unit: 5,
+        title: 'Unit 5: Descriptions (الاستخدام والتعريفات)',
+        rules: [
+          { name: 'Describing Uses', rule: 'used for + verb-ing، و used to / designed to + مصدر مجرد.', example: 'used for detecting cracks / designed to withstand tension.' },
+          { name: 'Agent Nouns & Shapes', rule: 'أسماء الفاعل (operate → operator) والصفات الهندسية (sphere → spherical).', example: 'The operator uses a cylindrical tank.' },
+          { name: 'Defining Clauses', rule: 'الاسم + is a + النوع + which/that/who + الوظيفة (بدون فاصلة قبل which).', example: 'A condenser is a device that converts vapor into liquid.' }
+        ]
+      },
+      {
+        unit: 6,
+        title: 'Unit 6: Procedures (الإلزام والشرط والتوجيهات)',
+        rules: [
+          { name: 'Modal Passive', rule: 'صيغة المبني للمجهول مع الأفعال الناقصة: modal + be + V3 (بدون to بعد must/should).', example: 'Helmets must be worn. / Solvents should be stored.' },
+          { name: 'must not vs don\'t have to', rule: 'must not تعني ممنوع بتاتاً، بينما don\'t have to تعني اختياري (غير ضروري).', example: 'You must not enter without a mask. / You don\'t have to test it today.' },
+          { name: 'Emergency Conditionals', rule: 'بعد If نستخدم المضارع البسيط (وليس will). يمكن استخدام Should في بداية الجملة الرسمية.', example: 'If pressure drops, the pump starts. / Should a fire break out, evacuate.' }
+        ]
+      },
+      {
+        unit: 7,
+        title: 'Unit 7: Services (الاستنتاج والاقتراح والماضي المجهول)',
+        rules: [
+          { name: 'Deduction (must / might / can\'t)', rule: 'must للتأكد الإيجابي، might للاحتمال، can\'t للاستحالة. للماضي: modal + have + V3.', example: 'The battery must be dead. / It can\'t be active. / He must have missed it.' },
+          { name: 'Suggestions (الاقتراحات)', rule: 'Why don\'t we / Let\'s + مصدر مجرد. How about / Try + verb-ing.', example: 'Why don\'t we replace it? / How about using a caliper?' },
+          { name: 'Past Passive', rule: 'was للمفرد و were للجمع + التصريف الثالث (V3).', example: 'The pump was replaced. / All belts were changed.' }
+        ]
+      }
+    ];
+
     let state = {
+      activeTab: 'grammar',
+      grammarUnitFilter: 'ALL',
       partFilter: 'ALL',
       unitFilter: 'ALL',
       skillFilter: 'ALL',
@@ -829,12 +921,97 @@
       document.getElementById('vocabModal').classList.add('hidden');
     });
 
+    // Study-First Mode Switching & Grammar Cards
+    function switchMode(mode) {
+      state.activeTab = mode;
+      const isGrammar = mode === 'grammar';
+      document.getElementById('grammarSection').classList.toggle('hidden', !isGrammar);
+      document.getElementById('practiceWrapper').classList.toggle('hidden', isGrammar);
+
+      const gBtn = document.getElementById('tabGrammarBtn');
+      const qBtn = document.getElementById('tabQuizBtn');
+      gBtn.className = isGrammar
+        ? 'mode-tab py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-sky-500 text-slate-950 shadow-lg shadow-sky-500/20'
+        : 'mode-tab py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 text-slate-300 hover:bg-slate-800/70';
+      qBtn.className = !isGrammar
+        ? 'mode-tab py-2.5 px-4 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 bg-sky-500 text-slate-950 shadow-lg shadow-sky-500/20'
+        : 'mode-tab py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 text-slate-300 hover:bg-slate-800/70';
+
+      if (!isGrammar) renderQuestion();
+    }
+
+    function renderGrammarSection() {
+      const units = ['ALL', 1, 2, 4, 5, 6, 7];
+      const tabsEl = document.getElementById('grammarUnitTabs');
+      tabsEl.innerHTML = units.map((u) => {
+        const active = String(state.grammarUnitFilter) === String(u);
+        const cls = active
+          ? 'bg-sky-500/20 border-sky-400 text-sky-200'
+          : 'bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-600';
+        return `<button type="button" data-gunit="${u}" class="gunit-btn px-3 py-1.5 rounded-xl border text-xs font-bold transition ${cls}">${u === 'ALL' ? 'كل الوحدات' : 'Unit ' + u}</button>`;
+      }).join('');
+
+      tabsEl.querySelectorAll('.gunit-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.grammarUnitFilter = btn.dataset.gunit;
+          renderGrammarSection();
+        });
+      });
+
+      const list = GRAMMAR_RULES.filter((g) => state.grammarUnitFilter === 'ALL' || g.unit === Number(state.grammarUnitFilter));
+      const grid = document.getElementById('grammarCardsGrid');
+      grid.innerHTML = list.map((g) => `
+        <article class="bg-card border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <h3 class="text-sm sm:text-base font-extrabold text-sky-300 border-b border-slate-800 pb-2 font-en ltr-block">${g.title}</h3>
+            <div class="space-y-2.5">
+              ${g.rules.map((r) => `
+                <div class="bg-slate-950/70 border border-slate-800/80 rounded-xl p-3 space-y-1">
+                  <div class="text-xs font-bold text-amber-300 font-en ltr-block">${r.name}</div>
+                  <p class="text-xs text-slate-200 leading-relaxed">${r.rule}</p>
+                  <p class="ltr-block font-en text-xs text-emerald-300 bg-emerald-950/30 border border-emerald-500/20 rounded-lg px-2.5 py-1.5">${r.example}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <button type="button" data-practice-unit="${g.unit}" class="practice-unit-btn w-full py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/40 text-sky-200 text-xs sm:text-sm font-bold transition">
+            تدرّب على أسئلة Unit ${g.unit} ←
+          </button>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.practice-unit-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.unitFilter = btn.dataset.practiceUnit;
+          state.partFilter = 'ALL';
+          state.skillFilter = 'ALL';
+          state.typeFilter = 'ALL';
+          state.reviewMistakesOnly = false;
+          state.currentIndex = 0;
+          syncFilterButtons();
+          saveState();
+          switchMode('quiz');
+        });
+      });
+    }
+
+    document.getElementById('tabGrammarBtn').addEventListener('click', () => switchMode('grammar'));
+    document.getElementById('tabQuizBtn').addEventListener('click', () => switchMode('quiz'));
+    document.getElementById('startAllQuizBtn').addEventListener('click', () => {
+      state.unitFilter = 'ALL';
+      state.partFilter = 'ALL';
+      state.currentIndex = 0;
+      syncFilterButtons();
+      switchMode('quiz');
+    });
+
     // Keyboard navigation & selection
     document.addEventListener('keydown', (e) => {
       if (!document.getElementById('vocabModal').classList.contains('hidden')) {
         if (e.key === 'Escape') document.getElementById('vocabModal').classList.add('hidden');
         return;
       }
+      if (state.activeTab !== 'quiz') return;
       if (!document.getElementById('summarySection').classList.contains('hidden')) return;
 
       const list = getFilteredQuestions();
@@ -866,7 +1043,8 @@
     // Initial Render
     loadState();
     syncFilterButtons();
-    renderQuestion();
+    renderGrammarSection();
+    switchMode('grammar');
   </script>
 </body>
 </html>
